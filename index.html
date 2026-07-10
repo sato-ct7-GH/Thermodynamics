@@ -379,7 +379,7 @@ const im = { idx:0, secId:null };
 const ss = { idx:0, secId:null, score:0, answered:false, shuffled:[], picked:-1 };
 
 // 送信モード状態
-const sm = { idx:0, secId:null, name:'', started:false,
+const sm = { idx:0, secId:null, num:'', name:'', started:false,
              score:0, answered:false, shuffled:[], picked:-1, answers:{} };
 
 // 状態変化（Section 3）状態
@@ -459,7 +459,7 @@ function setSec(id) {
   im.secId = null; ss.secId = null; sm.secId = null; sm.started = false;
   s3.generated = false; s3.answered = 0; s3.picks = [];
   s4.generated = false; s4.answered = 0; s4.picks = []; s4.shuffles = [];
-  buildTabs(); render();
+  buildTabs(); updateSubmitBtn(); render();
 }
 
 // ============================================================
@@ -674,7 +674,7 @@ function renderSubmit(sec) {
   el.innerHTML = `
     <div class="name-card" style="display:flex;align-items:center;gap:8px;padding:10px 16px;">
       <span style="font-size:12px;color:#64748b;">📤 送信モード</span>
-      <strong style="font-size:13px;color:#2563eb;">${sm.name}</strong>
+      <strong style="font-size:13px;color:#2563eb;">${sm.num}　${sm.name}</strong>
     </div>
     <div class="prog-row">
       <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
@@ -699,7 +699,13 @@ function renderSubmit(sec) {
 function renderSubmitStart(sec) {
   document.getElementById('content').innerHTML = `
     <div class="name-card">
-      <span class="name-label">名前を入力してください</span>
+      <label class="name-label" for="smNum">組番号を入力してください</label>
+      <input class="name-input" id="smNum" type="text"
+             placeholder="例：A01" value="${sm.num}"
+             style="text-transform:uppercase">
+    </div>
+    <div class="name-card">
+      <label class="name-label" for="smName">氏名を入力してください</label>
       <input class="name-input" id="smName" type="text"
              placeholder="例：山田 太郎" value="${sm.name}">
     </div>
@@ -709,9 +715,11 @@ function renderSubmitStart(sec) {
 }
 
 function startSubmit(secId) {
+  const num  = document.getElementById('smNum').value.trim();
   const name = document.getElementById('smName').value.trim();
-  if (!name) { alert('名前を入力してください'); return; }
-  sm.name=name; sm.started=true; sm.idx=0; sm.score=0;
+  if (!num)  { alert('組番号を入力してください'); return; }
+  if (!name) { alert('氏名を入力してください'); return; }
+  sm.num=num; sm.name=name; sm.started=true; sm.idx=0; sm.score=0;
   sm.answered=false; sm.shuffled=[]; sm.picked=-1; sm.answers={};
   renderSubmit(SECTIONS.find(s=>s.id===curSec));
 }
@@ -735,7 +743,7 @@ function renderSubmitFinal(sec) {
     <div class="done-card">
       <div class="done-icon">📝</div>
       <div class="done-title">全 ${sec.questions.length} 問の回答が完了しました</div>
-      <div style="font-size:15px;color:#2563eb;font-weight:600;margin-bottom:6px;">${sm.name} さん</div>
+      <div style="font-size:15px;color:#2563eb;font-weight:600;margin-bottom:6px;">${sm.num}　${sm.name} さん</div>
       <div style="font-size:17px;font-weight:700;margin-bottom:20px;">
         得点：<span style="color:#2563eb;font-size:26px;">${sm.score}</span> / ${sec.questions.length}
       </div>
@@ -748,19 +756,19 @@ let _gasParams=null, _gasMeta=null;
 
 function doSubmit(secId) {
   const sec = SECTIONS.find(s=>s.id===secId);
-  _gasMeta = { name:sm.name, score:sm.score, total:sec.questions.length };
+  _gasMeta = { num:sm.num, name:sm.name, score:sm.score, total:sec.questions.length };
 
   if (!SUBMIT_URL) {
     document.getElementById('sresult').innerHTML = `
       <div class="sub-result warn">
         ⚠️ 送信先URLが未設定です。<br>
-        <strong>${sm.name}</strong> さんの得点：<strong>${sm.score} / ${sec.questions.length}</strong>
+        <strong>${sm.num}　${sm.name}</strong> さんの得点：<strong>${sm.score} / ${sec.questions.length}</strong>
       </div>`;
     return;
   }
 
   _gasParams = new URLSearchParams({
-    name:sm.name, section:sec.subtitle,
+    num:sm.num, name:sm.name, section:sec.subtitle,
     score:String(sm.score), total:String(sec.questions.length),
     timestamp:new Date().toLocaleString('ja-JP')
   });
@@ -778,10 +786,10 @@ async function trySend(btn,attempt) {
   try {
     if(btn) btn.textContent = attempt===1 ? '📤 送信中…' : `🔄 再送信中…(${attempt}/${MAX})`;
     await fetch(`${SUBMIT_URL}?${_gasParams}`, {method:'GET',mode:'no-cors'});
-    const {name,score,total}=_gasMeta;
+    const {num,name,score,total}=_gasMeta;
     document.getElementById('sresult').innerHTML = `
       <div class="sub-result ok">✅ 送信完了！お疲れ様でした。<br>
-        <strong>${name}</strong> さんの得点：<strong>${score} / ${total}</strong>
+        <strong>${num}　${name}</strong> さんの得点：<strong>${score} / ${total}</strong>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
         <button class="next-btn" onclick="setMode('study')">📖 自習モードで学習する</button>
@@ -789,10 +797,10 @@ async function trySend(btn,attempt) {
   } catch(e) {
     if(attempt<MAX) { await new Promise(r=>setTimeout(r,2000)); await trySend(btn,attempt+1); }
     else {
-      const {name,score,total}=_gasMeta;
+      const {num,name,score,total}=_gasMeta;
       document.getElementById('sresult').innerHTML = `
         <div class="sub-result warn">❌ 送信に失敗しました。<br>
-          <strong>${name}</strong>　得点：<strong>${score} / ${total}</strong>
+          <strong>${num}　${name}</strong>　得点：<strong>${score} / ${total}</strong>
         </div>`;
       if(btn){btn.disabled=false;btn.textContent='📤 もう一度送信する';}
     }
@@ -1088,6 +1096,20 @@ function s3InfoIsobaric() {
 }
 
 // ============================================================
+// 送信モードボタン有効/無効切替（③④は非対応）
+// ============================================================
+function updateSubmitBtn() {
+  const sec = SECTIONS.find(s => s.id === curSec);
+  const btn = document.getElementById('modeSubmit');
+  const ok = !!(sec && sec.questions);
+  btn.disabled = !ok;
+  btn.style.opacity = ok ? '' : '0.38';
+  btn.style.cursor  = ok ? '' : 'not-allowed';
+  btn.title = ok ? '' : '送信モードは③・④では使用できません';
+  if (!ok && curMode === 'submit') { setMode('study'); }
+}
+
+// ============================================================
 // P-Vグラフ熱サイクル（Section 4）
 // ============================================================
 function s4Gen(){
@@ -1299,6 +1321,7 @@ function pickS4(pos,mode){s4.picks[s4.answered]=pos;s4.answered++;renderS4(mode)
 document.addEventListener('DOMContentLoaded', () => {
   buildTabs();
   document.getElementById('modeStudy').classList.add('active');
+  updateSubmitBtn();
   render();
 });
 </script>
