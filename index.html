@@ -785,7 +785,8 @@ async function trySend(btn,attempt) {
   const MAX=3;
   try {
     if(btn) btn.textContent = attempt===1 ? '📤 送信中…' : `🔄 再送信中…(${attempt}/${MAX})`;
-    await fetch(`${SUBMIT_URL}?${_gasParams}`, {method:'GET',mode:'no-cors'});
+    const res = await fetch(`${SUBMIT_URL}?${_gasParams}`, {method:'GET',mode:'no-cors'});
+    // no-cors では response が opaque のため、リクエストが届いていれば成功とみなす
     const {num,name,score,total}=_gasMeta;
     document.getElementById('sresult').innerHTML = `
       <div class="sub-result ok">✅ 送信完了！お疲れ様でした。<br>
