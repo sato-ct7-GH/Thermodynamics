@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>熱力学 基本知識 ｜ 湘南高校物理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderReady=true; if(pendingRender) pendingRender()"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  background:#edf2f7;color:#1a202c;min-height:100vh;
+}
+header{
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);
+  color:#fff;padding:14px 18px 12px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.hdr-school{font-size:11px;opacity:.75;margin-bottom:4px;letter-spacing:.5px;}
+.hdr-title{font-size:19px;font-weight:700;letter-spacing:.5px;}
+.hdr-sub{font-size:12px;opacity:.8;margin-top:4px;min-height:1em;}
+
+/* ===== タブ ===== */
+.tabs{background:#1e3a8a;}
+.tabs-inner{display:flex;max-width:600px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.tab{
+  flex:1;min-width:60px;padding:10px 4px;text-align:center;
+  font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);
+  cursor:pointer;border-bottom:3px solid transparent;
+  transition:all .2s;user-select:none;white-space:nowrap;
+}
+.tab.active{color:#fbbf24;border-bottom-color:#fbbf24;}
+.tab.disabled{opacity:.3;cursor:not-allowed;}
+
+/* ===== メイン ===== */
+.main{max-width:600px;margin:0 auto;padding:14px 13px 60px;}
+
+/* ===== モード切替 ===== */
+.mode-row{
+  display:flex;background:#fff;border-radius:10px;
+  overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-bottom:14px;
+}
+.mode-btn{
+  flex:1;padding:11px 4px;border:none;background:#fff;
+  color:#6b7280;font-size:12px;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.mode-btn.active{background:#2563eb;color:#fff;}
+/* ===== 変化タイプ切替 ===== */
+.subtype-row{display:flex;background:#f0fdf4;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px;}
+.subtype-btn{flex:1;padding:9px 4px;border:none;background:transparent;color:#059669;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.subtype-btn:hover:not(.active){background:rgba(5,150,105,.1);}
+.subtype-btn.active{background:#059669;color:#fff;}
+
+/* ===== 進捗 ===== */
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.prog-bar{flex:1;height:5px;background:#cbd5e1;border-radius:3px;}
+.prog-fill{height:100%;background:#2563eb;border-radius:3px;transition:width .35s ease;}
+.prog-text{font-size:12px;color:#64748b;white-space:nowrap;}
+.score-row{text-align:right;font-size:13px;color:#64748b;margin-bottom:12px;}
+
+/* ===== 問題カード ===== */
+.q-card{
+  background:#fff;border-radius:12px;padding:18px 20px;
+  margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.09);
+  border-left:4px solid #2563eb;
+}
+.q-num{font-size:11px;font-weight:700;color:#2563eb;margin-bottom:7px;letter-spacing:.5px;}
+.q-text{font-size:15px;line-height:1.75;}
+
+/* ===== 選択肢 ===== */
+.choices{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.choices-row{display:flex;flex-direction:row;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.choice-btn{
+  width:100%;padding:11px 15px;background:#fff;
+  border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;
+  font-size:14px;text-align:center;color:#374151;
+  transition:all .15s;font-family:inherit;line-height:1.6;
+  display:flex;align-items:center;justify-content:center;min-height:48px;
+}
+.choice-btn:hover:not(:disabled){border-color:#93c5fd;background:#eff6ff;}
+.choice-btn.correct{border-color:#34d399;background:#ecfdf5;color:#065f46;font-weight:600;}
+.choice-btn.wrong{border-color:#f87171;background:#fef2f2;color:#991b1b;}
+.choice-btn:disabled{cursor:default;}
+
+/* ===== フィードバック ===== */
+.feedback{
+  padding:12px 16px;border-radius:8px;font-size:13px;
+  line-height:1.65;display:none;margin-bottom:12px;
+}
+.feedback.ok{display:block;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;}
+.feedback.ng{display:block;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;}
+
+/* ===== 解説ボックス ===== */
+.expl-box{
+  display:flex;gap:10px;align-items:flex-start;
+  background:#fffbeb;border:1px solid #fcd34d;
+  border-radius:8px;padding:12px 14px;
+  font-size:13px;line-height:1.75;color:#78350f;
+  margin-bottom:12px;
+}
+.expl-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+
+/* ===== 次へボタン ===== */
+.next-btn{
+  width:100%;padding:13px;background:#2563eb;color:#fff;
+  border:none;border-radius:8px;font-size:15px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:background .2s;
+}
+.next-btn:hover{background:#1e3a8a;}
+.next-btn.green{background:#059669;}
+.next-btn.green:hover{background:#047857;}
+.next-btn.gray{background:#64748b;}
+.next-btn.gray:hover{background:#475569;}
+
+/* ===== 初学モード 解答エリア ===== */
+.intro-answer{
+  background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;
+  padding:14px 18px;margin-bottom:14px;
+}
+.intro-answer-label{font-size:11px;font-weight:700;color:#059669;letter-spacing:.5px;margin-bottom:8px;}
+.intro-answer-text{
+  font-size:16px;font-weight:700;color:#065f46;
+  margin-bottom:12px;line-height:1.6;
+  display:flex;align-items:center;justify-content:center;
+}
+.intro-expl{
+  font-size:13.5px;line-height:1.75;color:#374151;
+  border-top:1px dashed #a7f3d0;padding-top:10px;
+}
+
+/* ===== 結果 ===== */
+.result-card{
+  background:#fff;border-radius:16px;padding:40px 24px;
+  text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);margin-bottom:14px;
+}
+.result-emoji{font-size:52px;margin-bottom:12px;}
+.result-score{font-size:52px;font-weight:800;color:#2563eb;line-height:1;}
+.result-total{font-size:16px;color:#64748b;margin-bottom:6px;}
+.result-pct{font-size:26px;font-weight:700;color:#374151;margin-bottom:24px;}
+.result-msg{font-size:16px;font-weight:700;margin-bottom:20px;}
+.result-actions{display:flex;flex-direction:column;gap:10px;}
+
+/* ===== 送信モード ===== */
+.name-card{
+  background:#fff;border-radius:12px;padding:16px 20px;
+  margin-bottom:13px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+.name-label{font-size:13px;font-weight:600;color:#374151;margin-bottom:8px;display:block;}
+.name-input{
+  width:100%;padding:10px 14px;border:2px solid #e2e8f0;
+  border-radius:8px;font-size:15px;font-family:inherit;
+  outline:none;color:#1a202c;transition:border-color .2s;
+}
+.name-input:focus{border-color:#2563eb;}
+.sub-result{
+  padding:16px;border-radius:10px;text-align:center;
+  margin-bottom:16px;font-size:14px;line-height:1.8;
+}
+.sub-result.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;}
+.sub-result.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;}
+.submit-btn{
+  width:100%;padding:14px;background:#059669;color:#fff;border:none;
+  border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;
+  font-family:inherit;margin-bottom:10px;transition:background .2s;
+}
+.submit-btn:hover{background:#047857;}
+.submit-btn:disabled{background:#9ca3af;cursor:not-allowed;}
+
+/* ===== 完了・準備中 ===== */
+.done-card,.coming-card{
+  background:#fff;border-radius:16px;padding:44px 24px;
+  text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+.done-icon,.coming-icon{font-size:52px;margin-bottom:14px;}
+.done-title{font-size:18px;font-weight:700;color:#1a202c;margin-bottom:6px;}
+.done-sub{font-size:13px;color:#64748b;margin-bottom:24px;}
+.done-actions{display:flex;flex-direction:column;gap:10px;}
+.coming-title{font-size:18px;font-weight:600;color:#374151;margin-bottom:8px;}
+.coming-text{font-size:14px;color:#6b7280;}
+
+/* ===== KaTeX ===== */
+.katex{font-size:1em;}
+.katex-display{margin:.3em 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-school">神奈川県立湘南高等学校　物理</div>
+  <div class="hdr-title">🌡️ 熱力学 基本知識</div>
+  <div class="hdr-sub" id="hdrSub"></div>
+</header>
+
+<div class="tabs"><div class="tabs-inner" id="tabs"></div></div>
+
+<div class="main">
+  <div class="mode-row">
+    <button class="mode-btn" id="modeIntro"  onclick="setMode('intro')">🔰 初学モード</button>
+    <button class="mode-btn" id="modeStudy"  onclick="setMode('study')">📖 自習モード</button>
+    <button class="mode-btn" id="modeSubmit" onclick="setMode('submit')">📤 送信モード</button>
+  </div>
+  <div class="subtype-row" id="subtypeRow" style="display:none">
+    <button class="subtype-btn active" id="st1" onclick="setS3Type(1)">📦 定積変化</button>
+    <button class="subtype-btn"        id="st2" onclick="setS3Type(2)">↔ 定圧変化</button>
+    <button class="subtype-btn"        id="st3" onclick="setS3Type(3)">⚡ 断熱変化</button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<script>
+// onloadハンドラから参照できるようvar宣言
+var renderReady = false;
+var pendingRender = null;
+
+// ============================================================
+// CONFIGURATION
+// ============================================================
+const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbw8RrVFqmsYqmYM01ijgdxp8ceoV3JJzokHvK9nUzDGfjnhgzuLvovJ_xJpJTs1yWT-tQ/exec';
+
+// ============================================================
+// SECTIONS & QUESTIONS  （choices[0] が常に正解）
+// ============================================================
+const SECTIONS = [
+  {
+    id: 1, label: '① 諸法則', subtitle: '気体の諸法則', available: true,
+    questions: [
+      { id:1,  text:'熱・熱量の記号と単位はどれか？',
+        choices:['$Q\\,[\\text{J}]$','$W\\,[\\text{J}]$','$E\\,[\\text{J}]$','$H\\,[\\text{J}]$'] },
+      { id:2,  text:'高温物体と低温物体を接触させると、やがて同じ温度になる。このような２物体の状態を何というか？',
+        choices:['熱平衡','熱量保存','熱伝導','熱放射'] },
+      { id:3,  text:'圧力の記号と単位はどれか？',
+        choices:['$P\\,[\\text{Pa}]$','$F\\,[\\text{Pa}]$','$P\\,[\\text{N}]$','$P\\,[\\text{kPa}]$'] },
+      { id:4,  text:'$1\\,[\\text{Pa}]$ と同じ大きさの単位はどれか？',
+        choices:['$\\text{N/m}^2$','$\\text{N/m}$','$\\text{N}^2/\\text{m}^2$','$\\text{N}\\cdot\\text{m}^2$'] },
+      { id:5,  text:'大気圧（気圧）の単位として正しいものはどれか？',
+        choices:['atm','usj','dna','atp'] },
+      { id:6,  text:'ボイルの法則：温度一定のとき、圧力 $P$ と体積 $V$ の関係式は？',
+        choices:['$PV = \\text{一定}$','$P/V = \\text{一定}$','$P + V = \\text{一定}$','$P^2V = \\text{一定}$'] },
+      { id:7,  text:'シャルルの法則：圧力一定のとき、0℃での体積を $V_0$ とすると、温度 $t\\,[^\\circ\\text{C}]$ での体積 $V$ は？',
+        choices:['$V = V_0 + \\dfrac{t}{273}\\,V_0$','$V = \\dfrac{t}{273}\\,V_0$','$V = V_0 - \\dfrac{t}{273}\\,V_0$','$V = V_0 + \\dfrac{273}{t}\\,V_0$'] },
+      { id:8,  text:'シャルルの法則を絶対温度 $T$（$T = 273 + t$，$T_0 = 273$）を用いて表すと？',
+        choices:['$\\dfrac{V}{T} = \\dfrac{V_0}{T_0}$','$\\dfrac{V}{T_0} = \\dfrac{V_0}{T}$','$V \\cdot T = V_0 \\cdot T_0$','$\\dfrac{V}{T} = \\dfrac{T_0}{V_0}$'] },
+      { id:9,  text:'ボイルの法則とシャルルの法則を合わせた<strong>ボイル・シャルルの法則</strong>は？',
+        choices:['$\\dfrac{PV}{T} = \\text{一定}$','$\\dfrac{PT}{V} = \\text{一定}$','$\\dfrac{VT}{P} = \\text{一定}$','$PVT = \\text{一定}$'] },
+      { id:10, text:'<strong>理想気体の状態方程式</strong>は？（$n$：物質量 $[\\text{mol}]$，$R$：気体定数）',
+        choices:['$PV = nRT$','$PT = nRV$','$VT = nRP$','$PV = nR/T$'] }
+    ]
+  },
+  {
+    id: 2, label: '② 気体分子運動論', subtitle: '気体分子運動論', available: true,
+    questions: [
+      { id:11, text:'気体の圧力は無数の気体分子の運動によってもたらされる。よって、一つ一つの気体分子の衝突を計算することによって、圧力を求めることができる。これは言い換えると、微視的な物理量（気体分子の速度など）で巨視的な物理量（気体の圧力）を表す、と言える。まず、圧力を気体の速度で表すことを目指す。<br><br>一辺 $L$ の立方体容器に気体が封入されている。質量 $m$ の気体分子が速度 $\\vec{v}=(v_x,\\,v_y,\\,v_z)$ で $x$ 方向の壁に<strong>弾性衝突</strong>した。衝突後の速度 $\\vec{v}^{\\prime}$ の成分は？<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px"><img src="data:image/png;base64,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" style="max-width:160px;height:auto;border-radius:8px;display:block;margin:6px auto 0"><img src="data:image/png;base64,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" style="max-width:160px;height:auto;border-radius:8px;display:block;margin:6px auto 0"></div>',
+        choices:['$(-v_x,\\;v_y,\\;v_z)$','$(v_x,\\;-v_y,\\;v_z)$','$(v_x,\\;v_y,\\;-v_z)$','$(-v_x,\\;-v_y,\\;-v_z)$'] },
+      { id:12, text:'この弾性衝突において、質量 $m$ の気体分子が壁から受けた力積（$x$ 方向成分）は？<div style="text-align:center;margin-top:8px"><img src="data:image/png;base64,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" style="max-width:160px;height:auto;border-radius:8px;display:block;margin:6px auto 0"></div>',
+        choices:['$-2mv_x$','$2mv_x$','$-mv_x$','$mv_x$'] },
+      { id:13, text:'衝突した気体分子が<strong>同じ壁に再び</strong>ぶつかるまでにかかる時間は？（容器の一辺 $= L$）<div style="text-align:center;margin-top:8px"><img src="data:image/png;base64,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" style="max-width:160px;height:auto;border-radius:8px;display:block;margin:6px auto 0"></div>',
+        choices:['$\\dfrac{2L}{v_x}$','$\\dfrac{L}{v_x}$','$\\dfrac{L}{2v_x}$','$\\dfrac{4L}{v_x}$'] },
+      { id:14, text:'再衝突までの時間が $\\dfrac{2L}{v_x}$ であるとき、$t$ 秒間に同じ壁へ衝突する<strong>回数</strong>は？',
+        choices:['$\\dfrac{v_x\\,t}{2L}$','$\\dfrac{v_x\\,t}{L}$','$\\dfrac{L\\,t}{2v_x}$','$\\dfrac{2v_x\\,t}{L}$'] },
+      { id:15, text:'作用反作用の法則を用いると、$t$ 秒間に気体分子が壁に与える<strong>力積</strong>は？',
+        choices:['$\\dfrac{mv_x^2\\,t}{L}$','$\\dfrac{mv_x^2\\,t}{2L}$','$\\dfrac{2mv_x^2}{L}$','$\\dfrac{mv_x\\,t}{L}$'] },
+      { id:16, text:'力積が $\\dfrac{mv_x^2 t}{L}$ であることから、１つの気体分子が壁に加える<strong>力</strong>は？',
+        choices:['$\\dfrac{mv_x^2}{L}$','$\\dfrac{mv_x^2}{2L}$','$\\dfrac{2mv_x^2}{L}$','$\\dfrac{mv_x^2}{L^2}$'] },
+      { id:17, text:'気体分子の総数が $N$ であるとき、全分子が壁に加える力 $F$ は？',
+        choices:['$F = \\dfrac{Nmv_x^2}{L}$','$F = \\dfrac{Nmv_x^2}{2L}$','$F = \\dfrac{2Nmv_x^2}{L}$','$F = \\dfrac{mv_x^2}{NL}$'] },
+      { id:18, text:'$F = \\dfrac{Nmv_x^2}{L}$ から、断面積 $L^2$ の壁に加わる<strong>圧力</strong> $P$ は？',
+        choices:['$P = \\dfrac{Nmv_x^2}{L^3}$','$P = \\dfrac{Nmv_x^2}{L^2}$','$P = \\dfrac{Nmv_x^2}{2L^3}$','$P = \\dfrac{2Nmv_x^2}{L^3}$'] },
+      { id:19, text:'$\\overline{v_x^2} = \\overline{v_y^2} = \\overline{v_z^2}$，$\\overline{v^2} = 3\\,\\overline{v_x^2}$，$L^3 = V$ を用いると，圧力 $P$ の最終式は？',
+        choices:['$P = \\dfrac{Nm\\,\\overline{v^2}}{3V}$','$P = \\dfrac{Nm\\,\\overline{v^2}}{2V}$','$P = \\dfrac{2Nm\\,\\overline{v^2}}{3V}$','$P = \\dfrac{Nm\\,\\overline{v^2}}{6V}$'] },
+      { id:20, text:'$P = \\dfrac{Nm\\overline{v^2}}{3V}$ を $PV = \\dfrac{Nm\\overline{v^2}}{3}$ と変形し、理想気体の状態方程式 $PV = nRT$ と比較すると $\\dfrac{Nm\\overline{v^2}}{3} = nRT$。さらに変形して、気体分子１個の<strong>運動エネルギー</strong>の形 $\\dfrac{1}{2}m\\overline{v^2} = $ にすると？',
+        choices:['$\\dfrac{3}{2}\\cdot\\dfrac{n}{N}RT$','$\\dfrac{1}{2}\\cdot\\dfrac{n}{N}RT$','$\\dfrac{2}{3}\\cdot\\dfrac{n}{N}RT$','$\\dfrac{3}{2}\\cdot\\dfrac{N}{n}RT$'] },
+      { id:21, text:'アボガドロ数 $N_A$ を用いると $N = nN_A$ であるから $\\dfrac{n}{N} = \\dfrac{1}{N_A}$。よって $\\dfrac{1}{2}m\\overline{v^2} = \\dfrac{3}{2}\\cdot\\dfrac{R}{N_A}T$。ここで $k = \\dfrac{R}{N_A}$（ボルツマン定数）とおくと $\\dfrac{1}{2}m\\overline{v^2} = $ ?',
+        choices:['$\\dfrac{3}{2}kT$','$\\dfrac{1}{2}kT$','$\\dfrac{2}{3}kT$','$\\dfrac{3}{2}\\dfrac{k}{T}$'] },
+      { id:22, text:'$\\dfrac{1}{2}m\\overline{v^2} = \\dfrac{3}{2}kT$ より、気体分子１個の平均運動エネルギーについて正しいものはどれか？',
+        choices:['気体の種類によらず温度のみで決まり、絶対温度に比例する','気体の種類によらず圧力のみで決まり、絶対温度に比例する','気体の種類によらず温度のみで決まり、セルシウス温度に比例する','気体の種類によらず温度のみで決まり、絶対温度に反比例する'] },
+      { id:23, text:'$\\dfrac{1}{2}m\\overline{v^2} = \\dfrac{3}{2}\\cdot\\dfrac{R}{N_A}T$ を $\\sqrt{\\overline{v^2}} = $ の形に変形し、モル質量（１モルあたりの質量） $M = mN_A$ を用いると $\\sqrt{\\overline{v^2}}$ は？',
+        choices:['$\\left(\\dfrac{3RT}{M}\\right)^{\\!1/2}$','$\\left(\\dfrac{RT}{3M}\\right)^{\\!1/2}$','$\\left(\\dfrac{MT}{3R}\\right)^{\\!1/2}$','$\\left(\\dfrac{3R}{MT}\\right)^{\\!1/2}$'] },
+      { id:24, text:'気体分子１個の運動エネルギー $\\dfrac{1}{2}m\\overline{v^2} = \\dfrac{3}{2}\\cdot\\dfrac{R}{N_A}T$ をもつ気体分子が $n$ モルある。気体全体のエネルギーを<strong>内部エネルギー</strong> $U$ というとき、$U$ は？',
+        choices:['$U = \\dfrac{3}{2}nRT$','$U = \\dfrac{3}{2}\\dfrac{R}{N_A}T$','$U = \\dfrac{1}{2}nRT$','$U = 3nRT$'] }
+    ]
+  },
+  { id:3, label:'③ 状態変化', subtitle:'気体の状態変化（定積変化）', available:true },
+  { id:4, label:'④ P-Vグラフ', subtitle:'P-Vグラフ熱サイクル', available:true },
+  { id:5, label:'⑤ モル比熱と断熱変化', subtitle:'モル比熱・マイヤーの式・ポアソンの式', available:true,
+    questions:[
+      { id:51, text:'$n$ モルの気体に熱 $Q$ を与えたところ温度が $\\Delta T$ 変化した。このときのモル比熱 $C$ は？',
+        choices:['$\\dfrac{Q}{n\\Delta T}$','$\\dfrac{nQ}{\\Delta T}$','$\\dfrac{Q\\Delta T}{n}$','$\\dfrac{n\\Delta T}{Q}$'] },
+      { id:52, text:'$n$ モルの単原子分子理想気体に熱 $Q$ を与える（定積変化）。体積一定であるので、外部が気体にする仕事 $W_{\\text{ext}}$ は？',
+        choices:['$0$','$P\\Delta V$','$-P\\Delta V$','$nR\\Delta T$'] },
+      { id:53, text:'定積変化において熱力学第一法則 $\\Delta U = Q + W_{\\text{ext}}$ より、内部エネルギーの変化 $\\Delta U$ は？',
+        choices:['$Q$','$Q + P\\Delta V$','$Q - P\\Delta V$','$0$'] },
+      { id:54, text:'定積変化において気体の温度が $\\Delta T$ 変化した。単原子分子理想気体の内部エネルギーの式より $\\Delta U$ を $\\Delta T, n, R$ を用いて表すと？',
+        choices:['$\\dfrac{3}{2}nR\\Delta T$','$\\dfrac{5}{2}nR\\Delta T$','$nR\\Delta T$','$3nR\\Delta T$'] },
+      { id:55, text:'$Q = \\Delta U = \\dfrac{3}{2}nR\\Delta T$ と $C_v = \\dfrac{Q}{n\\Delta T}$ より、単原子分子理想気体の<strong>定積モル比熱</strong> $C_v$ を $R$ を用いて表すと？',
+        choices:['$\\dfrac{3}{2}R$','$\\dfrac{5}{2}R$','$R$','$\\dfrac{7}{2}R$'] },
+      { id:56, text:'$n$ モルの単原子分子理想気体に熱 $Q$ を与える（定圧変化）。一定の圧力を $P$、体積変化を $\\Delta V$ とすると、気体が外部にした仕事は？',
+        choices:['$P\\Delta V$','$-P\\Delta V$','$0$','$nRT$'] },
+      { id:57, text:'定圧変化で気体の温度が $\\Delta T$ 変化した。理想気体の状態方程式より $P\\Delta V$ を $n, R, \\Delta T$ を用いて表すと？',
+        choices:['$nR\\Delta T$','$nRT$','$\\dfrac{nRT}{\\Delta T}$','$\\dfrac{R\\Delta T}{n}$'] },
+      { id:58, text:'熱力学第一法則より $Q = \\Delta U + P\\Delta V = \\dfrac{3}{2}nR\\Delta T + P\\Delta V$ に $P\\Delta V = nR\\Delta T$ を代入すると、気体に与えた熱 $Q$ は？',
+        choices:['$\\dfrac{5}{2}nR\\Delta T$','$\\dfrac{3}{2}nR\\Delta T$','$nR\\Delta T$','$2nR\\Delta T$'] },
+      { id:59, text:'$Q = \\dfrac{5}{2}nR\\Delta T$ と $C_p = \\dfrac{Q}{n\\Delta T}$ より、単原子分子理想気体の<strong>定圧モル比熱</strong> $C_p$ を $R$ を用いて表すと？',
+        choices:['$\\dfrac{5}{2}R$','$\\dfrac{3}{2}R$','$2R$','$\\dfrac{7}{2}R$'] },
+      { id:60, text:'$C_p = \\dfrac{5}{2}R$，$C_v = \\dfrac{3}{2}R$ より、$C_p$ を $C_v$ を用いて表すと？',
+        choices:['$C_v + R$','$C_v - R$','$\\dfrac{3}{2}C_v$','$2C_v$'] },
+      { id:61, text:'断熱変化における $P$，$V$ を用いた<strong>ポアソンの式</strong>はどれか？（比熱比を $\\gamma$ とする）',
+        choices:['$PV^{\\gamma} = \\text{一定}$','$P^{\\gamma}V = \\text{一定}$','$PV = \\text{一定}$','$P\\,/\\,V^{\\gamma} = \\text{一定}$'] },
+      { id:62, text:'断熱変化における $T$，$V$ を用いた<strong>ポアソンの式</strong>はどれか？（比熱比を $\\gamma$ とする）',
+        choices:['$TV^{\\gamma-1} = \\text{一定}$','$TV^{\\gamma} = \\text{一定}$','$T\\,/\\,V^{\\gamma-1} = \\text{一定}$','$T^{\\gamma-1}V = \\text{一定}$'] },
+      { id:63, text:'比熱比 $\\gamma$ を $C_v$，$C_p$ を用いて表すと？',
+        choices:['$\\dfrac{C_p}{C_v}$','$\\dfrac{C_v}{C_p}$','$C_p - C_v$','$C_p + C_v$'] },
+      { id:64, text:'単原子分子理想気体（$C_v = \\dfrac{3}{2}R$，$C_p = \\dfrac{5}{2}R$）の比熱比 $\\gamma$ の値は？',
+        choices:['$\\dfrac{5}{3}$','$\\dfrac{7}{5}$','$\\dfrac{3}{5}$','$\\dfrac{5}{7}$'] },
+      { id:65, text:'二原子分子理想気体（$C_v = \\dfrac{5}{2}R$，$C_p = \\dfrac{7}{2}R$）の比熱比 $\\gamma$ の値は？',
+        choices:['$\\dfrac{7}{5}$','$\\dfrac{5}{3}$','$\\dfrac{3}{5}$','$1$'] }
+    ]
+  }
+];
+
+// ============================================================
+// 解説文 （問題IDをキーとする）
+// ============================================================
+const EXPLANATIONS = {
+  1:  '熱量を記号 $Q$ で表し、単位はジュール [J]。電力量 $W$ や内部エネルギー $U$ との記号の違いに注意しよう。',
+  2:  '高温・低温の物体が接触し続けると熱の移動が止まり同じ温度になる。この状態を熱平衡という。',
+  3:  '圧力は単位面積あたりの力で、記号は $P$、単位はパスカル [Pa]。',
+  4:  '$1\\,\\text{Pa} = 1\\,\\text{N/m}^2$（1平方メートルあたり1ニュートンの力が加わるときの圧力）。',
+  5:  '大気圧の単位は atm（アトム）。$1\\,\\text{atm} \\approx 1.013 \\times 10^5\\,\\text{Pa}$。usj・dna・atpは物理の単位ではない。',
+  6:  'ボイルの法則：温度一定のとき体積を $\\frac{1}{2}$ にすると圧力は2倍になる。$PV = \\text{一定}$（$P \\propto \\frac{1}{V}$）。',
+  7:  'シャルルの法則：圧力一定のとき温度が1℃上がるたびに体積は0℃の体積 $V_0$ の $\\frac{1}{273}$ ずつ増える。$V = V_0 + \\frac{t}{273}V_0$。',
+  8:  '$273 + t = T$，$273 = T_0$ とおくと $V = \\frac{T}{T_0}V_0$、すなわち $\\frac{V}{T} = \\frac{V_0}{T_0} = \\text{一定}$（体積は絶対温度に比例）。',
+  9:  'ボイルの法則 $PV=\\text{一定}$ とシャルルの法則 $\\frac{V}{T}=\\text{一定}$ を組み合わせると $\\frac{PV}{T}=\\text{一定}$（ボイル・シャルルの法則）。',
+  10: '理想気体の状態方程式 $PV = nRT$。$n$：物質量 [mol]、$R$：気体定数、$T$：絶対温度 [K]。',
+  11: '弾性衝突ではエネルギーが保存されるため速さは変わらない。$x$ 方向の壁に衝突すると $v_x$ のみ符号が反転し、$v_y, v_z$ は変わらない。',
+  12: '力積 $=$ 運動量の変化 $= m(-v_x) - mv_x = -2mv_x$（$v_x > 0$ のとき負の方向への力積）。',
+  13: '同じ壁に戻るには容器を往復（距離 $2L$）する必要がある。速さ $v_x$ で移動するので時間 $= \\frac{2L}{v_x}$。',
+  14: '$t$ 秒間の衝突回数 $= t \\div \\frac{2L}{v_x} = \\frac{v_x t}{2L}$。',
+  15: '作用反作用より、壁への力積（正方向）$= 2mv_x \\times \\frac{v_x t}{2L} = \\frac{mv_x^2 t}{L}$。',
+  16: '力 $=$ 力積 $\\div$ 時間 $= \\frac{mv_x^2 t / L}{t} = \\frac{mv_x^2}{L}$。',
+  17: '分子が $N$ 個あり、各々 $\\frac{mv_x^2}{L}$ の力を加えるので、合力 $F = N \\cdot \\frac{mv_x^2}{L} = \\frac{Nmv_x^2}{L}$。',
+  18: '圧力 $= \\frac{F}{\\text{面積}} = \\frac{Nmv_x^2/L}{L^2} = \\frac{Nmv_x^2}{L^3}$。',
+  19: '$\\overline{v_x^2} = \\frac{\\overline{v^2}}{3}$ および $L^3 = V$ を代入すると $P = \\frac{Nmv_x^2}{L^3} \\rightarrow P = \\frac{Nm\\overline{v^2}}{3V}$。',
+  20: '$\\frac{Nm\\overline{v^2}}{3} = nRT$ の両辺を $2N$ で割ると $\\frac{1}{2}m\\overline{v^2} = \\frac{3n}{2N}RT = \\frac{3}{2}\\cdot\\frac{n}{N}RT$。',
+  21: '$N = nN_A$ より $\\frac{n}{N} = \\frac{1}{N_A}$。ボルツマン定数 $k = \\frac{R}{N_A}$ を用いると $\\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT$。',
+  22: '$\\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT$ より、分子の平均運動エネルギーは分子の種類（質量 $m$）によらず絶対温度 $T$ のみで決まり、$T$ に比例する。',
+  23: '$\\overline{v^2} = \\frac{3RT}{M}$ より $\\sqrt{\\overline{v^2}} = \\left(\\frac{3RT}{M}\\right)^{1/2}$。これを<strong>二乗平均速度（根平均二乗速度）</strong>という。',
+  24: '気体全体の内部エネルギー $U = \\frac{1}{2}m\\overline{v^2} \\times nN_A = \\frac{3}{2}kT \\times nN_A = \\frac{3}{2}nRT$（$kN_A = R$ を利用）。',
+  51: 'モル比熱 $C$ は $n$ モルの気体 $1\\,\\text{mol}$ の温度を $1\\,\\text{K}$ 上げるのに必要な熱量。$Q = nC\\Delta T$ より $C = \\dfrac{Q}{n\\Delta T}$。',
+  52: '定積変化では体積が変化しない（$\\Delta V = 0$）ため、外部が気体にする仕事 $W_{\\text{ext}} = -P\\Delta V = 0$。',
+  53: '熱力学第一法則 $\\Delta U = Q + W_{\\text{ext}}$ に $W_{\\text{ext}} = 0$ を代入すると $\\Delta U = Q$。',
+  54: '単原子分子理想気体の内部エネルギーは $U = \\frac{3}{2}nRT$。温度変化 $\\Delta T$ のときの変化量は $\\Delta U = \\frac{3}{2}nR\\Delta T$。',
+  55: '$C_v = \\dfrac{Q}{n\\Delta T} = \\dfrac{\\Delta U}{n\\Delta T} = \\dfrac{\\frac{3}{2}nR\\Delta T}{n\\Delta T} = \\dfrac{3}{2}R$。単原子分子理想気体の定積モル比熱は $C_v = \\dfrac{3}{2}R$。',
+  56: '定圧変化では $P$ 一定のまま体積が $\\Delta V$ 増加する。気体が外部にする仕事は $W = P\\Delta V$（正の仕事）。',
+  57: '状態方程式 $PV = nRT$。定圧変化では $P(V + \\Delta V) = nR(T + \\Delta T)$ から $P\\Delta V = nR\\Delta T$。',
+  58: '$Q = \\Delta U + P\\Delta V = \\dfrac{3}{2}nR\\Delta T + nR\\Delta T = \\dfrac{5}{2}nR\\Delta T$。定圧変化では膨張仕事の分だけ余分に熱が必要。',
+  59: '$C_p = \\dfrac{Q}{n\\Delta T} = \\dfrac{\\frac{5}{2}nR\\Delta T}{n\\Delta T} = \\dfrac{5}{2}R$。単原子分子理想気体の定圧モル比熱は $C_p = \\dfrac{5}{2}R$。',
+  60: '$C_p = \\dfrac{5}{2}R = \\dfrac{3}{2}R + R = C_v + R$。これを<strong>マイヤーの式</strong>という。定圧変化では膨張に $R$ 分だけ余分に熱が必要なことを表す。',
+  61: '断熱変化（$Q = 0$）でのポアソンの式は $PV^{\\gamma} = \\text{一定}$。等温変化のボイルの法則 $PV = \\text{一定}$ と混同しないこと。$\\gamma > 1$ なので $V$ が小さくなるほど圧力は急激に上昇する。',
+  62: '$PV^{\\gamma} = \\text{一定}$ と $PV = nRT$ を組み合わせると、$T \\cdot V^{\\gamma-1} = \\text{一定}$（ポアソンの式の $T$-$V$ 形）。断熱圧縮で温度が上昇することを表す。',
+  63: '比熱比は $\\gamma = \\dfrac{C_p}{C_v}$。$C_p > C_v$ なので常に $\\gamma > 1$。ポアソンの式の指数 $\\gamma$ はこの比熱比に等しい。',
+  64: '$\\gamma = \\dfrac{C_p}{C_v} = \\dfrac{5/2 \\cdot R}{3/2 \\cdot R} = \\dfrac{5}{3} \\approx 1.67$。単原子分子の例：He（ヘリウム）・Ne（ネオン）など希ガス。',
+  65: '二原子分子では並進 3＋回転 2 の自由度から $C_v = \\dfrac{5}{2}R$，$C_p = \\dfrac{7}{2}R$。$\\gamma = \\dfrac{7}{5} = 1.4$。例：$\\text{N}_2$（窒素）・$\\text{O}_2$（酸素）・空気。'
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let curSec  = 1;
+let curMode = 'study';
+
+// 初学モード状態
+const im = { idx:0, secId:null };
+
+// 自習モード状態
+const ss = { idx:0, secId:null, score:0, answered:false, shuffled:[], picked:-1 };
+
+// 送信モード状態
+const sm = { idx:0, secId:null, name:'', started:false,
+             score:0, answered:false, shuffled:[], picked:-1, answers:{} };
+
+// 状態変化（Section 3）状態
+const s3 = { case:null, dir:null, answered:0, picks:[], generated:false };
+let s3type = 1; // 1=定積変化 2=定圧変化 3=断熱変化
+
+// P-Vグラフ（Section 4）状態
+const s4 = { k:null, m:null, answered:0, picks:[], shuffles:[], generated:false };
+
+function setS3Type(t) {
+  s3type = t;
+  [1,2,3].forEach(i => document.getElementById('st'+i).classList.toggle('active', i===t));
+  s3.generated = false; s3.answered = 0; s3.picks = [];
+  render();
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function shuffle(a) {
+  const r=[...a];
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+  return r;
+}
+
+function doMath(el) {
+  const go = () => renderMathInElement(el, {
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+    throwOnError:false
+  });
+  if (renderReady) go();
+  else pendingRender = go;
+}
+
+function choiceToHtml(s) {
+  // For choices with $...$, render inline KaTeX; otherwise plain text
+  if (typeof katex !== 'undefined' && s.includes('$')) {
+    const tmp = document.createElement('span');
+    tmp.textContent = s;
+    try {
+      return s.replace(/\$([^$]+)\$/g, (_,m) =>
+        katex.renderToString(m, {throwOnError:false, displayMode:false})
+      );
+    } catch(e) { return s; }
+  }
+  return s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function scoreEmoji(p) {
+  if(p===1) return '🎉';
+  if(p>=.8) return '⭐';
+  if(p>=.6) return '👍';
+  if(p>=.4) return '📚';
+  return '💪';
+}
+function scoreMsg(p) {
+  if(p===1) return '完璧！満点達成！';
+  if(p>=.8) return '素晴らしい！';
+  if(p>=.6) return '合格ライン超え！';
+  if(p>=.4) return 'もう少し復習しよう';
+  return '基礎から復習しよう';
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function buildTabs() {
+  document.getElementById('tabs').innerHTML = SECTIONS.map(s => `
+    <div class="tab ${s.id===curSec?'active':''} ${!s.available?'disabled':''}"
+         onclick="${s.available?'setSec('+s.id+')':''}">
+      ${s.label}
+    </div>`).join('');
+}
+
+function setSec(id) {
+  curSec = id;
+  im.secId = null; ss.secId = null; sm.secId = null; sm.started = false;
+  s3.generated = false; s3.answered = 0; s3.picks = [];
+  s4.generated = false; s4.answered = 0; s4.picks = []; s4.shuffles = [];
+  buildTabs(); render();
+}
+
+// ============================================================
+// MODE
+// ============================================================
+function setMode(m) {
+  curMode = m;
+  ['modeIntro','modeStudy','modeSubmit'].forEach(id =>
+    document.getElementById(id).classList.remove('active'));
+  document.getElementById(m==='intro'?'modeIntro':m==='study'?'modeStudy':'modeSubmit')
+    .classList.add('active');
+  if (curSec===3) { s3.generated=false; s3.answered=0; s3.picks=[]; }
+  if (curSec===4) { s4.generated=false; s4.answered=0; s4.picks=[]; s4.shuffles=[]; }
+  render();
+}
+
+// ============================================================
+// RENDER DISPATCH
+// ============================================================
+function render() {
+  const sec = SECTIONS.find(s=>s.id===curSec);
+  const mLabel = curMode==='intro'?'🔰 初学モード':curMode==='study'?'📖 自習モード':'📤 送信モード';
+  document.getElementById('hdrSub').textContent = `${sec.subtitle}　｜　${mLabel}`;
+  const sr = document.getElementById('subtypeRow');
+  if (sr) {
+    sr.style.display = sec.id===3 ? 'flex' : 'none';
+    if (sec.id===3) [1,2,3].forEach(i => {
+      const b = document.getElementById('st'+i);
+      if (b) b.classList.toggle('active', i===s3type);
+    });
+  }
+  if (!sec.available) { renderComing(sec); return; }
+  if (sec.id===3) { renderS3(curMode); return; }
+  if (sec.id===4) { renderS4(curMode); return; }
+  if (curMode==='intro')  renderIntro(sec);
+  else if (curMode==='study')  renderStudy(sec);
+  else renderSubmit(sec);
+}
+
+// ============================================================
+// COMING SOON
+// ============================================================
+function renderComing(sec) {
+  document.getElementById('content').innerHTML = `
+    <div class="coming-card">
+      <div class="coming-icon">🚧</div>
+      <div class="coming-title">準備中です</div>
+      <div class="coming-text">${sec.label} は現在作成中です。<br>しばらくお待ちください。</div>
+    </div>`;
+}
+
+// ============================================================
+// 初学モード
+// ============================================================
+function renderIntro(sec) {
+  if (im.secId !== sec.id) { im.secId=sec.id; im.idx=0; }
+  if (im.idx >= sec.questions.length) { renderIntroDone(sec); return; }
+
+  const q    = sec.questions[im.idx];
+  const tot  = sec.questions.length;
+  const pct  = Math.round(im.idx/tot*100);
+  const expl = EXPLANATIONS[q.id] || '';
+
+  const el = document.getElementById('content');
+  el.innerHTML = `
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-text">${im.idx+1} / ${tot}</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">問 ${im.idx+1}</div>
+      <div class="q-text">${q.text}</div>
+    </div>
+    <div class="intro-answer">
+      <div class="intro-answer-label">✅ 正解</div>
+      <div class="intro-answer-text">${choiceToHtml(q.choices[0])}</div>
+      <div class="intro-expl">💡 ${expl}</div>
+    </div>
+    <button class="next-btn" onclick="nextIntro()">
+      ${im.idx+1 < tot ? '次へ →' : '✅ 完了'}
+    </button>`;
+  doMath(el);
+}
+
+function nextIntro() {
+  im.idx++;
+  renderIntro(SECTIONS.find(s=>s.id===curSec));
+}
+
+function renderIntroDone(sec) {
+  document.getElementById('content').innerHTML = `
+    <div class="done-card">
+      <div class="done-icon">🎓</div>
+      <div class="done-title">${sec.label} の学習が終わりました</div>
+      <div class="done-sub">全 ${sec.questions.length} 問を確認しました。<br>自習モードで理解度を確かめましょう。</div>
+      <div class="done-actions">
+        <button class="next-btn gray" onclick="im.idx=0;renderIntro(SECTIONS.find(s=>s.id===curSec))">🔄 もう一度読み直す</button>
+        <button class="next-btn green" onclick="setMode('study')">📖 自習モードへ進む</button>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// 自習モード
+// ============================================================
+function renderStudy(sec) {
+  if (ss.secId !== sec.id) { ss.secId=sec.id; ss.idx=0; ss.score=0; }
+  if (ss.idx >= sec.questions.length) { renderStudyResult(sec); return; }
+
+  const q   = sec.questions[ss.idx];
+  const tot = sec.questions.length;
+  const pct = Math.round(ss.idx/tot*100);
+
+  if (!ss.answered) {
+    ss.shuffled = shuffle([0,1,2,3]);
+    ss.picked = -1;
+  }
+
+  const choicesHtml = ss.shuffled.map((ci,pos) => {
+    let cls='';
+    if (ss.answered) {
+      if (ci===0) cls='correct';
+      else if (pos===ss.picked) cls='wrong';
+    }
+    return `<button class="choice-btn ${cls}" onclick="pickStudy(${pos})" ${ss.answered?'disabled':''}>
+      ${choiceToHtml(q.choices[ci])}</button>`;
+  }).join('');
+
+  const isOk = ss.answered && ss.shuffled[ss.picked]===0;
+
+  const el = document.getElementById('content');
+  el.innerHTML = `
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-text">${ss.idx+1} / ${tot}</div>
+    </div>
+    <div class="score-row">正答 ${ss.score} / ${ss.idx}</div>
+    <div class="q-card">
+      <div class="q-num">問 ${ss.idx+1}</div>
+      <div class="q-text">${q.text}</div>
+    </div>
+    <div class="choices">${choicesHtml}</div>
+    ${ss.answered ? `
+      <div class="feedback ${isOk?'ok':'ng'}">
+        ${isOk ? '✅ 正解！' : `❌ 不正解　正解：${choiceToHtml(q.choices[0])}`}
+      </div>
+      <div class="expl-box"><span class="expl-icon">💡</span><span>${EXPLANATIONS[q.id]||''}</span></div>
+      <button class="next-btn" onclick="nextStudy()">
+        ${ss.idx+1 < tot ? '次の問題 →' : '結果を見る →'}
+      </button>` : ''}`;
+  doMath(el);
+}
+
+function pickStudy(pos) {
+  if (ss.answered) return;
+  ss.picked = pos; ss.answered = true;
+  if (ss.shuffled[pos]===0) ss.score++;
+  renderStudy(SECTIONS.find(s=>s.id===curSec));
+}
+
+function nextStudy() {
+  ss.idx++; ss.answered=false; ss.shuffled=[]; ss.picked=-1;
+  renderStudy(SECTIONS.find(s=>s.id===curSec));
+}
+
+function renderStudyResult(sec) {
+  const tot = sec.questions.length;
+  const p = ss.score/tot;
+  const el = document.getElementById('content');
+  el.innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${scoreEmoji(p)}</div>
+      <div class="result-score">${ss.score}</div>
+      <div class="result-total">/ ${tot} 問</div>
+      <div class="result-pct">${Math.round(p*100)}%</div>
+      <div class="result-msg">${scoreMsg(p)}</div>
+      <div class="result-actions">
+        <button class="next-btn" onclick="ss.idx=0;ss.score=0;ss.answered=false;renderStudy(SECTIONS.find(s=>s.id===curSec))">🔄 もう一度</button>
+        <button class="next-btn green" onclick="setMode('submit')">📤 送信モードへ</button>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// 送信モード
+// ============================================================
+function renderSubmit(sec) {
+  if (sm.secId !== sec.id) { sm.secId=sec.id; sm.started=false; sm.answers={}; sm.score=0; }
+
+  if (!sm.started) { renderSubmitStart(sec); return; }
+  if (sm.idx >= sec.questions.length) { renderSubmitFinal(sec); return; }
+
+  const q   = sec.questions[sm.idx];
+  const tot = sec.questions.length;
+  const pct = Math.round(sm.idx/tot*100);
+
+  if (!sm.answered) { sm.shuffled=shuffle([0,1,2,3]); sm.picked=-1; }
+
+  const choicesHtml = sm.shuffled.map((ci,pos) => {
+    let cls='';
+    if (sm.answered) {
+      if (ci===0) cls='correct';
+      else if (pos===sm.picked) cls='wrong';
+    }
+    return `<button class="choice-btn ${cls}" onclick="pickSubmit(${pos})" ${sm.answered?'disabled':''}>
+      ${choiceToHtml(q.choices[ci])}</button>`;
+  }).join('');
+
+  const isOk = sm.answered && sm.shuffled[sm.picked]===0;
+
+  const el = document.getElementById('content');
+  el.innerHTML = `
+    <div class="name-card" style="display:flex;align-items:center;gap:8px;padding:10px 16px;">
+      <span style="font-size:12px;color:#64748b;">📤 送信モード</span>
+      <strong style="font-size:13px;color:#2563eb;">${sm.name}</strong>
+    </div>
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-text">${sm.idx+1} / ${tot}</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">問 ${sm.idx+1}</div>
+      <div class="q-text">${q.text}</div>
+    </div>
+    <div class="choices">${choicesHtml}</div>
+    ${sm.answered ? `
+      <div class="feedback ${isOk?'ok':'ng'}">
+        ${isOk ? '✅ 正解！' : `❌ 不正解　正解：${choiceToHtml(q.choices[0])}`}
+      </div>
+      <div class="expl-box"><span class="expl-icon">💡</span><span>${EXPLANATIONS[q.id]||''}</span></div>
+      <button class="next-btn" onclick="nextSubmit()">
+        ${sm.idx+1 < tot ? '次の問題 →' : '✅ 送信画面へ →'}
+      </button>` : ''}`;
+  doMath(el);
+}
+
+function renderSubmitStart(sec) {
+  document.getElementById('content').innerHTML = `
+    <div class="name-card">
+      <span class="name-label">名前を入力してください</span>
+      <input class="name-input" id="smName" type="text"
+             placeholder="例：山田 太郎" value="${sm.name}">
+    </div>
+    <button class="next-btn" onclick="startSubmit(${sec.id})">
+      ✏️ 回答を開始する（全 ${sec.questions.length} 問）
+    </button>`;
+}
+
+function startSubmit(secId) {
+  const name = document.getElementById('smName').value.trim();
+  if (!name) { alert('名前を入力してください'); return; }
+  sm.name=name; sm.started=true; sm.idx=0; sm.score=0;
+  sm.answered=false; sm.shuffled=[]; sm.picked=-1; sm.answers={};
+  renderSubmit(SECTIONS.find(s=>s.id===curSec));
+}
+
+function pickSubmit(pos) {
+  if (sm.answered) return;
+  sm.picked=pos; sm.answered=true;
+  const q = SECTIONS.find(s=>s.id===curSec).questions[sm.idx];
+  sm.answers[q.id] = sm.shuffled[pos];
+  if (sm.shuffled[pos]===0) sm.score++;
+  renderSubmit(SECTIONS.find(s=>s.id===curSec));
+}
+
+function nextSubmit() {
+  sm.idx++; sm.answered=false; sm.shuffled=[]; sm.picked=-1;
+  renderSubmit(SECTIONS.find(s=>s.id===curSec));
+}
+
+function renderSubmitFinal(sec) {
+  document.getElementById('content').innerHTML = `
+    <div class="done-card">
+      <div class="done-icon">📝</div>
+      <div class="done-title">全 ${sec.questions.length} 問の回答が完了しました</div>
+      <div style="font-size:15px;color:#2563eb;font-weight:600;margin-bottom:6px;">${sm.name} さん</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:20px;">
+        得点：<span style="color:#2563eb;font-size:26px;">${sm.score}</span> / ${sec.questions.length}
+      </div>
+      <button class="submit-btn" id="sbtn" onclick="doSubmit(${sec.id})">📤 記録を送信する</button>
+      <div id="sresult"></div>
+    </div>`;
+}
+
+let _gasParams=null, _gasMeta=null;
+
+function doSubmit(secId) {
+  const sec = SECTIONS.find(s=>s.id===secId);
+  _gasMeta = { name:sm.name, score:sm.score, total:sec.questions.length };
+
+  if (!SUBMIT_URL) {
+    document.getElementById('sresult').innerHTML = `
+      <div class="sub-result warn">
+        ⚠️ 送信先URLが未設定です。<br>
+        <strong>${sm.name}</strong> さんの得点：<strong>${sm.score} / ${sec.questions.length}</strong>
+      </div>`;
+    return;
+  }
+
+  _gasParams = new URLSearchParams({
+    name:sm.name, section:sec.subtitle,
+    score:String(sm.score), total:String(sec.questions.length),
+    timestamp:new Date().toLocaleString('ja-JP')
+  });
+  sec.questions.forEach(q => {
+    _gasParams.append('q'+q.id, sm.answers[q.id]===0 ? '○' : '×');
+  });
+
+  const btn=document.getElementById('sbtn');
+  btn.disabled=true; btn.textContent='📤 送信中…';
+  trySend(btn,1);
+}
+
+async function trySend(btn,attempt) {
+  const MAX=3;
+  try {
+    if(btn) btn.textContent = attempt===1 ? '📤 送信中…' : `🔄 再送信中…(${attempt}/${MAX})`;
+    await fetch(`${SUBMIT_URL}?${_gasParams}`, {method:'GET',mode:'no-cors'});
+    const {name,score,total}=_gasMeta;
+    document.getElementById('sresult').innerHTML = `
+      <div class="sub-result ok">✅ 送信完了！お疲れ様でした。<br>
+        <strong>${name}</strong> さんの得点：<strong>${score} / ${total}</strong>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+        <button class="next-btn" onclick="setMode('study')">📖 自習モードで学習する</button>
+      </div>`;
+  } catch(e) {
+    if(attempt<MAX) { await new Promise(r=>setTimeout(r,2000)); await trySend(btn,attempt+1); }
+    else {
+      const {name,score,total}=_gasMeta;
+      document.getElementById('sresult').innerHTML = `
+        <div class="sub-result warn">❌ 送信に失敗しました。<br>
+          <strong>${name}</strong>　得点：<strong>${score} / ${total}</strong>
+        </div>`;
+      if(btn){btn.disabled=false;btn.textContent='📤 もう一度送信する';}
+    }
+  }
+}
+
+// ============================================================
+// 定積変化（Section 3）
+// ============================================================
+function s3Gen(mode) {
+  s3.case = Math.random()<.5 ? 1 : 2;
+  s3.dir  = Math.random()<.5 ? 'up' : 'down';
+  s3.answered = 0; s3.picks = []; s3.generated = true;
+  renderS3(mode);
+}
+
+function s3Info() {
+  const up = s3.dir==='up';
+  const c1 = s3.case===1;
+  const vpast = up ? '上がった' : '下がった';
+  return {
+    label: c1 ? '場合１（圧力が変化する場合）' : '場合２（絶対温度が変化する場合）',
+    scenario: c1
+      ? `単原子分子理想気体をシリンダー内に封入する。気体の体積 $V$ を一定にして圧力を<strong>${up?'上げる':'下げる'}</strong>。`
+      : `単原子分子理想気体をシリンダー内に封入する。気体の体積 $V$ を一定にして絶対温度 $T$ を<strong>${up?'上げる':'下げる'}</strong>。`,
+    qs: [
+      {
+        text: c1
+          ? `圧力 $P$ が${vpast}ので、理想気体の状態方程式 $PV = nRT$ より、体積 $V$ が一定のとき絶対温度 $T$ は？`
+          : `絶対温度 $T$ が${vpast}ので、理想気体の状態方程式 $PV = nRT$ より、体積 $V$ が一定のとき圧力 $P$ は？`,
+        choices: ['上がる', '下がる', '変わらない'],
+        correct: up ? 0 : 1,
+        expl: c1
+          ? (up ? '$PV=nRT$ で $V,n,R$ 一定。$P$ が上がると $T$ も上がる（$T\\propto P$）。'
+                : '$PV=nRT$ で $V,n,R$ 一定。$P$ が下がると $T$ も下がる（$T\\propto P$）。')
+          : (up ? '$PV=nRT$ で $V,n,R$ 一定。$T$ が上がると $P$ も上がる（$P\\propto T$）。'
+                : '$PV=nRT$ で $V,n,R$ 一定。$T$ が下がると $P$ も下がる（$P\\propto T$）。')
+      },
+      {
+        text: `単原子分子理想気体の内部エネルギーは $U = \\dfrac{3}{2}nRT$ で表される。絶対温度 $T$ が${vpast}ので、内部エネルギーの変化 $\\Delta U$ は？`,
+        choices: ['正（$\\Delta U > 0$）', '負（$\\Delta U < 0$）', '零（$\\Delta U = 0$）'],
+        correct: up ? 0 : 1,
+        expl: up ? '$U = \\frac{3}{2}nRT$ で $T$ が上がると $U$ が増加。$\\Delta U > 0$（正）。'
+                 : '$U = \\frac{3}{2}nRT$ で $T$ が下がると $U$ が減少。$\\Delta U < 0$（負）。'
+      },
+      {
+        text: '体積 $V$ が一定だから、気体は膨張も収縮もしない。外部が気体にする仕事 $W$ は？',
+        choices: ['正（$W > 0$）', '負（$W < 0$）', '零（$W = 0$）'],
+        correct: 2,
+        expl: '定積変化では体積変化がないため、外部が気体にする仕事 $W = 0$（零）。'
+      },
+      {
+        text: '熱力学第一法則 $\\Delta U = Q + W$ より、$W = 0$ を代入すると外部が気体に与える熱 $Q$ は？',
+        choices: ['正（$Q > 0$）', '負（$Q < 0$）', '零（$Q = 0$）'],
+        correct: up ? 0 : 1,
+        expl: up ? '$\\Delta U = Q + 0$ より $Q = \\Delta U > 0$（正）。外部から気体に熱が与えられている。'
+                 : '$\\Delta U = Q + 0$ より $Q = \\Delta U < 0$（負）。気体から外部に熱が出ている。'
+      },
+      {
+        text: up ? '気体は熱を吸収しているか、放出しているか、あるいは熱のやりとりがないか？'
+                 : '気体は熱を吸収しているか、放出しているか、あるいは熱のやりとりがないか？',
+        choices: ['吸収している', '放出している', 'やりとりがない'],
+        correct: up ? 0 : 1,
+        expl: up ? '$Q > 0$ より外部から気体に熱が与えられている。気体は熱を<strong>吸収</strong>している。'
+                 : '$Q < 0$ より気体から外部に熱が出ている。気体は熱を<strong>放出</strong>している。'
+      }
+    ]
+  };
+}
+
+function renderS3(mode) {
+  const el = document.getElementById('content');
+
+  const typeLabel = s3type===1 ? '定積変化' : s3type===2 ? '定圧変化' : '断熱変化';
+  const caseDesc  = s3type===1
+    ? '圧力変化（場合１）または絶対温度変化（場合２）'
+    : s3type===2
+    ? '体積変化（場合１）または絶対温度変化（場合２）'
+    : '体積の増加（断熱膨張）または減少（断熱圧縮）';
+
+  if (!s3.generated) {
+    el.innerHTML = `
+      <div class="q-card" style="border-color:#059669">
+        <div class="q-num" style="color:#059669">${typeLabel}　問題ジェネレーター</div>
+        <div class="q-text" style="line-height:1.9">
+          ボタンを押すと、${caseDesc}の問題がランダムに生成されます。<br>
+          <span style="font-size:13px;color:#64748b">熱力学第一法則：$\\Delta U = Q + W$（$Q$：外部が気体に与える熱、$W$：外部が気体にする仕事）</span>
+        </div>
+      </div>
+      <button class="next-btn" onclick="s3Gen('${mode}')">🎲 問題を生成する</button>`;
+    doMath(el); return;
+  }
+
+  const info = s3type===1 ? s3Info() : s3type===2 ? s3InfoIsobaric() : s3InfoAdiabatic();
+  let html = `
+    <div class="q-card" style="border-color:#059669">
+      <div class="q-num" style="color:#059669">${typeLabel}　${info.label}</div>
+      <div class="q-text">【問】 ${info.scenario}</div>
+    </div>`;
+
+  if (mode === 'intro') {
+    // 初学モード：全問一括表示
+    info.qs.forEach((q, i) => {
+      html += `
+        <div class="q-card">
+          <div class="q-num">Q${i+1}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+        <div class="intro-answer">
+          <div class="intro-answer-label">✅ 正解</div>
+          <div class="intro-answer-text">${q.choices[q.correct]}</div>
+          <div class="intro-expl">💡 ${q.expl}</div>
+        </div>`;
+    });
+    html += `<button class="next-btn" onclick="s3Gen('intro')">🎲 別の問題を生成する</button>`;
+
+  } else {
+    // 自習・送信モード：同じページに順次積み上げ
+    for (let i=0; i<s3.answered; i++) {
+      const q = info.qs[i];
+      const pick = s3.picks[i];
+      const isOk = pick===q.correct;
+      html += `
+        <div class="q-card">
+          <div class="q-num">Q${i+1}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+        <div class="choices-row">
+          ${q.choices.map((c,ci)=>{
+            let cls='';
+            if(ci===q.correct) cls='correct';
+            else if(ci===pick&&!isOk) cls='wrong';
+            return `<button class="choice-btn ${cls}" style="flex:1" disabled>${c}</button>`;
+          }).join('')}
+        </div>
+        <div class="feedback ${isOk?'ok':'ng'}" style="display:block">
+          ${isOk?'✅ 正解！':`❌ 不正解　正解：${q.choices[q.correct]}`}
+        </div>
+        <div class="expl-box"><span class="expl-icon">💡</span><span>${q.expl}</span></div>`;
+    }
+
+    if (s3.answered < info.qs.length) {
+      const q = info.qs[s3.answered];
+      html += `
+        <div class="q-card">
+          <div class="q-num">Q${s3.answered+1}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+        <div class="choices-row">
+          ${q.choices.map((c,ci)=>
+            `<button class="choice-btn" style="flex:1" onclick="pickS3(${ci},'${mode}')">${c}</button>`
+          ).join('')}
+        </div>`;
+    } else {
+      const correct = s3.picks.filter((p,i)=>p===info.qs[i].correct).length;
+      const pct = correct/info.qs.length;
+      html += `
+        <div class="result-card" style="margin-top:14px">
+          <div class="result-emoji">${scoreEmoji(pct)}</div>
+          <div class="result-score">${correct}</div>
+          <div class="result-total">/ ${info.qs.length} 問</div>
+          <div class="result-msg">${scoreMsg(pct)}</div>
+        </div>
+        <button class="next-btn" onclick="s3Gen('${mode}')">🎲 別の問題を生成する</button>`;
+    }
+  }
+
+  el.innerHTML = html;
+  doMath(el);
+  if (s3.answered > 0) setTimeout(()=>window.scrollTo(0, document.body.scrollHeight), 80);
+}
+
+function pickS3(ci, mode) {
+  s3.picks[s3.answered] = ci;
+  s3.answered++;
+  renderS3(mode);
+}
+
+function s3InfoAdiabatic() {
+  const up = s3.dir==='up'; // true=V増加（断熱膨張）, false=V減少（断熱圧縮）
+  return {
+    label: up ? '体積が増加する場合（断熱膨張）' : '体積が減少する場合（断熱圧縮）',
+    scenario: `単原子分子理想気体をシリンダー内に封入する。気体が外部との熱のやりとりを断って、体積を<strong>${up?'増加':'減少'}させる</strong>。`,
+    qs: [
+      {
+        text: `体積 $V$ が${up?'増加':'減少'}するので、外部が気体にする仕事 $W$ は？`,
+        choices: ['正（$W > 0$）','負（$W < 0$）','零（$W = 0$）'],
+        correct: up ? 1 : 0,
+        expl: up
+          ? '断熱膨張では気体が外部に仕事をするため、外部が気体にする仕事 $W = -P\\Delta V < 0$（負）。'
+          : '断熱圧縮では外部が気体を押し縮めるため、外部が気体にする仕事 $W = -P\\Delta V > 0$（正）。'
+      },
+      {
+        text: '断熱変化であるから、外部が気体に与える熱 $Q$ は？',
+        choices: ['正（$Q > 0$）','負（$Q < 0$）','零（$Q = 0$）'],
+        correct: 2,
+        expl: '断熱変化とは外部との熱のやりとりが一切ない変化。定義より $Q = 0$（零）。'
+      },
+      {
+        text: '熱力学第一法則 $\\Delta U = Q + W$ に $Q = 0$ を代入すると、内部エネルギーの変化 $\\Delta U$ は？',
+        choices: ['正（$\\Delta U > 0$）','負（$\\Delta U < 0$）','零（$\\Delta U = 0$）'],
+        correct: up ? 1 : 0,
+        expl: up
+          ? '$\\Delta U = 0 + W = W < 0$（負）。断熱膨張では内部エネルギーが減少する。'
+          : '$\\Delta U = 0 + W = W > 0$（正）。断熱圧縮では内部エネルギーが増加する。'
+      },
+      {
+        text: `単原子分子理想気体の内部エネルギーは $U = \\dfrac{3}{2}nRT$。$\\Delta U$ が${up?'負（$\\Delta U < 0$）':'正（$\\Delta U > 0$）'}なので、絶対温度 $T$ は？`,
+        choices: ['上がる','下がる','変わらない'],
+        correct: up ? 1 : 0,
+        expl: up
+          ? '$U = \\frac{3}{2}nRT$ で $\\Delta U < 0$ なら $T\\downarrow$。断熱膨張では温度が下がる。'
+          : '$U = \\frac{3}{2}nRT$ で $\\Delta U > 0$ なら $T\\uparrow$。断熱圧縮では温度が上がる。'
+      },
+      {
+        text: `理想気体の状態方程式 $PV = nRT$ より、体積 $V$ が${up?'増加':'減少'}し、温度 $T$ が${up?'下がった':'上がった'}ので、圧力 $P$ は？`,
+        choices: ['上がる','下がる','変わらない'],
+        correct: up ? 1 : 0,
+        expl: up
+          ? '$PV=nRT$ で $V\\uparrow$，$T\\downarrow$ なので $P$ は大きく下がる（断熱膨張）。'
+          : '$PV=nRT$ で $V\\downarrow$，$T\\uparrow$ なので $P$ は大きく上がる（断熱圧縮）。'
+      },
+      {
+        text: 'この変化は次のどの現象を説明するか？',
+        choices: [
+          'スプレーを使用していると、スプレー缶が冷たくなった',
+          '自転車の空気入れを使用していると、空気入れの筒が熱くなった'
+        ],
+        correct: up ? 0 : 1,
+        expl: up
+          ? '断熱膨張では温度が下がる。スプレー缶内のガスが缶の外へ断熱膨張することで温度が低下し、缶が冷たくなる。'
+          : '断熱圧縮では温度が上がる。空気入れの筒の中で空気が断熱圧縮されることで温度が上昇し、筒が熱くなる。'
+      }
+    ]
+  };
+}
+
+function s3InfoIsobaric() {
+  const up = s3.dir==='up';  // up=true: V増加(c1) or T上昇(c2)
+  const c1 = s3.case===1;
+  return {
+    label: c1 ? '場合１（体積が変化する場合）' : '場合２（絶対温度が変化する場合）',
+    scenario: c1
+      ? `単原子分子理想気体をシリンダー内に封入する。気体の圧力 $P$ を一定にして体積を<strong>${up?'増加':'減少'}させる</strong>。`
+      : `単原子分子理想気体をシリンダー内に封入する。気体の圧力 $P$ を一定にして絶対温度 $T$ を<strong>${up?'上げる':'下げる'}</strong>。`,
+    qs: [
+      {
+        text: c1
+          ? `体積 $V$ が${up?'増加した':'減少した'}ので、理想気体の状態方程式 $PV = nRT$ より、圧力 $P$ が一定のとき絶対温度 $T$ は？`
+          : `絶対温度 $T$ が${up?'上がった':'下がった'}ので、理想気体の状態方程式 $PV = nRT$ より、圧力 $P$ が一定のとき体積 $V$ は？`,
+        choices: c1 ? ['上がる','下がる','変わらない'] : ['増加する','減少する','変わらない'],
+        correct: up ? 0 : 1,
+        expl: c1
+          ? (up ? '$PV=nRT$ で $P,n,R$ 一定。$V\\uparrow$ なら $T\\uparrow$（$V\\propto T$）。'
+                : '$PV=nRT$ で $P,n,R$ 一定。$V\\downarrow$ なら $T\\downarrow$（$V\\propto T$）。')
+          : (up ? '$PV=nRT$ で $P,n,R$ 一定。$T\\uparrow$ なら $V\\uparrow$（$V\\propto T$）。'
+                : '$PV=nRT$ で $P,n,R$ 一定。$T\\downarrow$ なら $V\\downarrow$（$V\\propto T$）。')
+      },
+      {
+        text: `単原子分子理想気体の内部エネルギーは $U = \\dfrac{3}{2}nRT$。絶対温度 $T$ が${up?'上がった':'下がった'}ので、内部エネルギーの変化 $\\Delta U$ は？`,
+        choices: ['正（$\\Delta U > 0$）','負（$\\Delta U < 0$）','零（$\\Delta U = 0$）'],
+        correct: up ? 0 : 1,
+        expl: up ? '$U=\\frac{3}{2}nRT$ で $T\\uparrow$ なら $\\Delta U > 0$（正）。'
+                 : '$U=\\frac{3}{2}nRT$ で $T\\downarrow$ なら $\\Delta U < 0$（負）。'
+      },
+      {
+        text: `圧力 $P$ が一定で体積 $V$ が${up?'増加':'減少'}するので、外部が気体にする仕事 $W$ は？`,
+        choices: ['正（$W > 0$）','負（$W < 0$）','零（$W = 0$）'],
+        correct: up ? 1 : 0,
+        expl: up
+          ? '定圧膨張では気体が外部に仕事をするため、外部が気体にする仕事 $W = -P\\Delta V < 0$（負）。'
+          : '定圧圧縮では外部が気体を押し縮めるため、外部が気体にする仕事 $W = -P\\Delta V > 0$（正）。'
+      },
+      {
+        text: '熱力学第一法則 $\\Delta U = Q + W$ より、外部が気体に与える熱 $Q = \\Delta U - W$ は？',
+        choices: ['正（$Q > 0$）','負（$Q < 0$）','零（$Q = 0$）'],
+        correct: up ? 0 : 1,
+        expl: up
+          ? '$\\Delta U > 0$，$W < 0$ なので $Q = \\Delta U - W = \\Delta U + |W| > 0$（正）。'
+          : '$\\Delta U < 0$，$W > 0$ なので $Q = \\Delta U - W < 0$（負）。'
+      },
+      {
+        text: up
+          ? '気体は熱を吸収しているか、放出しているか、あるいは熱のやりとりがないか？'
+          : '気体は熱を吸収しているか、放出しているか、あるいは熱のやりとりがないか？',
+        choices: ['吸収している','放出している','やりとりがない'],
+        correct: up ? 0 : 1,
+        expl: up ? '$Q > 0$ より気体は熱を<strong>吸収</strong>している。'
+                 : '$Q < 0$ より気体は熱を<strong>放出</strong>している。'
+      }
+    ]
+  };
+}
+
+// ============================================================
+// P-Vグラフ熱サイクル（Section 4）
+// ============================================================
+function s4Gen(){
+  const opts=[2,3,4];
+  s4.k=opts[Math.floor(Math.random()*opts.length)];
+  s4.m=opts[Math.floor(Math.random()*opts.length)];
+  s4.answered=0; s4.picks=[]; s4.shuffles=[]; s4.generated=true;
+  renderS4(curMode);
+}
+
+function s4GCD(a,b){return b===0?a:s4GCD(b,a%b);}
+function s4SF(n,d){const g=s4GCD(Math.abs(n||1),Math.abs(d));return[n/g,d/g];}
+function rawS(s){return(s.startsWith('$')&&s.endsWith('$'))?s.slice(1,-1):s;}
+
+function s4nrt(n,d=1){
+  if(!n)return'$0$';
+  const[sn,sd]=s4SF(n,d);
+  const sign=sn<0?'-':'';const an=Math.abs(sn);
+  if(sd===1){return an===1?`$${sign}nRT_0$`:`$${sign}${an}nRT_0$`;}
+  return`$${sign}\\dfrac{${an}}{${sd}}nRT_0$`;
+}
+function s4pv0(n){
+  if(!n)return'$0$';
+  const sign=n<0?'-':'';const an=Math.abs(n);
+  return an===1?`$${sign}P_0V_0$`:`$${sign}${an}P_0V_0$`;
+}
+function s4t0(n){
+  if(!n)return'$0$';
+  const sign=n<0?'-':'';const an=Math.abs(n);
+  return an===1?`$${sign}T_0$`:`$${sign}${an}T_0$`;
+}
+function s4eff(n,d){const[sn,sd]=s4SF(n,d);return`$\\dfrac{${sn}}{${sd}}$`;}
+
+function s4Info(){
+  const k=s4.k,m=s4.m;
+  const TB   =s4t0(k);
+  const TC   =s4t0(k*m);
+  const TD   =s4t0(m);
+  const dU_AB  =s4nrt(3*(k-1),2);
+  const Q_AB   =dU_AB;
+  const dU_BC  =s4nrt(3*k*(m-1),2);
+  const W_BC_pv=s4pv0(k*(m-1));
+  const W_BC   =s4nrt(k*(m-1));
+  const Q_BC   =s4nrt(5*k*(m-1),2);
+  const dU_CD  =s4nrt(-3*m*(k-1),2);
+  const dU_DA  =s4nrt(-3*(m-1),2);
+  const W_DA_pv=s4pv0(m-1);
+  const W_DA   =s4nrt(m-1);
+  const Q_DA   =s4nrt(5*(m-1),2);
+  const EFF    =s4eff(2*(k-1)*(m-1),3*(k-1)+5*k*(m-1));
+
+  function wrg(correct,...cands){
+    const seen=new Set();
+    return cands.filter(c=>{
+      if(c===correct||seen.has(c))return false;
+      seen.add(c);return true;
+    }).slice(0,2);
+  }
+
+  return{k,m,qs:[
+    {text:'状態Ｂでの温度 $T_B$ を $T_0$ を用いて表しなさい。',
+     correct:TB,
+     wrongs:wrg(TB,s4t0(m),s4t0(k*m),s4t0(k+1),s4t0(k+m)),
+     expl:`定積変化（$V$一定）より $P\\propto T$。$T_B=T_0\\times\\dfrac{${k}P_0}{P_0}=${rawS(TB)}$。`},
+    {text:'状態ＡからＢへの変化における内部エネルギーの変化 $\\Delta U_{AB}$ を求めなさい。',
+     correct:dU_AB,
+     wrongs:wrg(dU_AB,s4nrt(5*(k-1),2),s4nrt(k-1),s4nrt(3*k,2)),
+     expl:`$\\Delta U=\\dfrac{3}{2}nR\\Delta T=\\dfrac{3}{2}nR\\cdot(${k}-1)T_0=${rawS(dU_AB)}$`},
+    {text:'状態ＡからＢへの変化において気体が吸収した熱を求めなさい。',
+     correct:Q_AB,
+     wrongs:wrg(Q_AB,s4nrt(5*(k-1),2),'$0$',s4nrt(k-1)),
+     expl:`定積変化なので $W=0$。熱力学第一法則より $Q=\\Delta U=${rawS(Q_AB)}$。`},
+    {text:'状態Ｃでの温度 $T_C$ を $T_0$ を用いて表しなさい。',
+     correct:TC,
+     wrongs:wrg(TC,s4t0(k),s4t0(m),s4t0(k+m),s4t0(k+1),s4t0(m+k-1)),
+     expl:`定圧変化（$P$一定）より $V\\propto T$。$T_C=T_B\\times\\dfrac{${m}V_0}{V_0}=${rawS(TB)}\\times${m}=${rawS(TC)}$。`},
+    {text:'状態ＢからＣへの変化における内部エネルギーの変化 $\\Delta U_{BC}$ を求めなさい。',
+     correct:dU_BC,
+     wrongs:wrg(dU_BC,s4nrt(5*k*(m-1),2),s4nrt(k*(m-1)),s4nrt(3*(k-1),2)),
+     expl:`$\\Delta U=\\dfrac{3}{2}nR\\Delta T=\\dfrac{3}{2}nR(${k*m}-${k})T_0=${rawS(dU_BC)}$`},
+    {text:'状態ＢからＣへの変化において気体が外部にした仕事を $P_0,\\,V_0$ を用いて表しなさい。',
+     correct:W_BC_pv,
+     wrongs:wrg(W_BC_pv,s4pv0((k-1)*(m-1)),s4pv0(k*m),s4pv0(m-1)),
+     expl:`定圧変化。気体がした仕事 $=P_B\\Delta V=${k}P_0\\cdot(${m}-1)V_0=${rawS(W_BC_pv)}$`},
+    {text:'状態ＢからＣへの変化において気体が外部にした仕事を $n,\\,R,\\,T_0$ を用いて表しなさい。',
+     correct:W_BC,
+     wrongs:wrg(W_BC,s4nrt(3*k*(m-1),2),s4nrt((k-1)*(m-1)),s4nrt(k*m)),
+     expl:`$P_0V_0=nRT_0$ を使うと $${rawS(W_BC_pv)}=${rawS(W_BC)}$`},
+    {text:'状態ＢからＣへの変化において気体が吸収した熱を求めなさい。',
+     correct:Q_BC,
+     wrongs:wrg(Q_BC,s4nrt(3*k*(m-1),2),s4nrt(k*(m-1)),s4nrt(2*k*(m-1))),
+     expl:`気体がした仕事 $W_B=${rawS(W_BC)}$。$Q=\\Delta U+W_B=${rawS(dU_BC)}+${rawS(W_BC)}=${rawS(Q_BC)}$`},
+    {text:'状態Ｄでの温度 $T_D$ を $T_0$ を用いて表しなさい。',
+     correct:TD,
+     wrongs:wrg(TD,s4t0(k*m),s4t0(k),s4t0(m+1),s4t0(m-1)),
+     expl:`定積変化C→D（$V=${m}V_0$一定）。$T_D=T_C\\times\\dfrac{P_0}{${k}P_0}=${rawS(TC)}\\times\\dfrac{1}{${k}}=${rawS(TD)}$。`},
+    {text:'状態ＣからＤへの変化における内部エネルギーの変化 $\\Delta U_{CD}$ を求めなさい。',
+     correct:dU_CD,
+     wrongs:wrg(dU_CD,s4nrt(3*m*(k-1),2),s4nrt(-3*(k-1),2),s4nrt(-5*m*(k-1),2)),
+     expl:`$\\Delta T=(${m}-${k*m})T_0=${m-k*m}T_0$。$\\Delta U=\\dfrac{3}{2}nR\\cdot${m-k*m}T_0=${rawS(dU_CD)}$`},
+    {text:'状態ＤからＡへの変化における内部エネルギーの変化 $\\Delta U_{DA}$ を求めなさい。',
+     correct:dU_DA,
+     wrongs:wrg(dU_DA,s4nrt(3*(m-1),2),s4nrt(-3*m,2),s4nrt(-5*(m-1),2)),
+     expl:`$\\Delta T=(1-${m})T_0=${1-m}T_0$。$\\Delta U=\\dfrac{3}{2}nR\\cdot${1-m}T_0=${rawS(dU_DA)}$`},
+    {text:'状態ＤからＡへの変化において外部が気体にした仕事を $P_0,\\,V_0$ を用いて表しなさい。',
+     correct:W_DA_pv,
+     wrongs:wrg(W_DA_pv,s4pv0(-(m-1)),s4pv0(m),s4pv0(k*(m-1))),
+     expl:`定圧変化（$P_0$一定）で体積が減少。外部がした仕事 $=-P_0\\Delta V=-P_0(V_0-${m}V_0)=${rawS(W_DA_pv)}$`},
+    {text:'状態ＤからＡへの変化において外部が気体にした仕事を $n,\\,R,\\,T_0$ を用いて表しなさい。',
+     correct:W_DA,
+     wrongs:wrg(W_DA,s4nrt(-(m-1)),s4nrt(m),s4nrt(5*(m-1),2)),
+     expl:`$P_0V_0=nRT_0$ を使うと $${rawS(W_DA_pv)}=${rawS(W_DA)}$`},
+    {text:'状態ＤからＡへの変化において気体が放出した熱を求めなさい。',
+     correct:Q_DA,
+     wrongs:wrg(Q_DA,s4nrt(3*(m-1),2),s4nrt(m-1),s4nrt(2*(m-1))),
+     expl:`$Q=\\Delta U_{DA}-W_{\\text{ext}}=${rawS(dU_DA)}-${rawS(W_DA)}=${rawS(s4nrt(-5*(m-1),2))}$（負→放出）。放出熱 $=${rawS(Q_DA)}$`},
+    {text:'この熱サイクルにおける熱効率 $e$ を求めなさい。',
+     correct:EFF,
+     wrongs:wrg(EFF,
+       s4eff((k-1)*(m-1),3*(k-1)+5*k*(m-1)),
+       s4eff(2*(k-1)*(m-1),3*(k-1)+3*k*(m-1)),
+       s4eff(2*(k-1)*(m-1),5*(k-1)+5*k*(m-1))),
+     expl:`$W_{\\text{net}}=${rawS(s4nrt((k-1)*(m-1)))}$，$Q_{\\text{in}}=${rawS(dU_AB)}+${rawS(Q_BC)}=${rawS(s4nrt(3*(k-1)+5*k*(m-1),2))}$。$e=${rawS(EFF)}$`}
+  ]};
+}
+
+function s4SVG(){
+  const k=s4.k,m=s4.m,xA=100,xC=240,yA=155,yB=45,ah=7;
+  return`<div style="background:#fff;border:1px solid #dde6fb;border-radius:12px;padding:12px 8px;margin-bottom:12px;text-align:center"><svg viewBox="0 0 290 195" style="width:100%;max-width:300px">
+  <line x1="35" y1="175" x2="275" y2="175" stroke="#374151" stroke-width="1.5"/>
+  <polygon points="275,175 267,171 267,179" fill="#374151"/>
+  <line x1="35" y1="175" x2="35" y2="10" stroke="#374151" stroke-width="1.5"/>
+  <polygon points="35,10 31,18 39,18" fill="#374151"/>
+  <text x="30" y="8" font-size="12" fill="#374151" font-style="italic">P</text>
+  <text x="277" y="178" font-size="12" fill="#374151" font-style="italic">V</text>
+  <line x1="35" y1="${yA}" x2="${xA}" y2="${yA}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="35" y1="${yB}" x2="${xC}" y2="${yB}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="${xA}" y1="175" x2="${xA}" y2="${yA}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="${xC}" y1="175" x2="${xC}" y2="${yA}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="${xA}" y="${yB}" width="${xC-xA}" height="${yA-yB}" fill="rgba(124,58,237,.06)" stroke="none"/>
+  <line x1="${xA}" y1="${yA}" x2="${xA}" y2="${yB+ah+1}" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="${xA},${yB} ${xA-ah/2},${yB+ah} ${xA+ah/2},${yB+ah}" fill="#7c3aed"/>
+  <line x1="${xA}" y1="${yB}" x2="${xC-ah-1}" y2="${yB}" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="${xC},${yB} ${xC-ah},${yB-ah/2} ${xC-ah},${yB+ah/2}" fill="#7c3aed"/>
+  <line x1="${xC}" y1="${yB}" x2="${xC}" y2="${yA-ah-1}" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="${xC},${yA} ${xC-ah/2},${yA-ah} ${xC+ah/2},${yA-ah}" fill="#7c3aed"/>
+  <line x1="${xC}" y1="${yA}" x2="${xA+ah+1}" y2="${yA}" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="${xA},${yA} ${xA+ah},${yA-ah/2} ${xA+ah},${yA+ah/2}" fill="#7c3aed"/>
+  <text x="${xA-15}" y="${yA+5}" font-size="12" fill="#7c3aed" font-weight="bold">A</text>
+  <text x="${xA-15}" y="${yB+5}" font-size="12" fill="#7c3aed" font-weight="bold">B</text>
+  <text x="${xC+5}" y="${yB+5}" font-size="12" fill="#7c3aed" font-weight="bold">C</text>
+  <text x="${xC+5}" y="${yA+5}" font-size="12" fill="#7c3aed" font-weight="bold">D</text>
+  <line x1="30" y1="${yA}" x2="40" y2="${yA}" stroke="#374151" stroke-width="1.5"/>
+  <line x1="30" y1="${yB}" x2="40" y2="${yB}" stroke="#374151" stroke-width="1.5"/>
+  <line x1="${xA}" y1="170" x2="${xA}" y2="180" stroke="#374151" stroke-width="1.5"/>
+  <line x1="${xC}" y1="170" x2="${xC}" y2="180" stroke="#374151" stroke-width="1.5"/>
+  <text x="28" y="${yA+4}" font-size="10" fill="#374151" text-anchor="end">P<tspan dy="3" font-size="8">0</tspan></text>
+  <text x="28" y="${yB+4}" font-size="10" fill="#374151" text-anchor="end">${k}P<tspan dy="3" font-size="8">0</tspan></text>
+  <text x="${xA}" y="188" font-size="10" fill="#374151" text-anchor="middle">V<tspan dy="3" font-size="8">0</tspan></text>
+  <text x="${xC}" y="188" font-size="10" fill="#374151" text-anchor="middle">${m}V<tspan dy="3" font-size="8">0</tspan></text>
+</svg></div>`;
+}
+
+function renderS4(mode){
+  const el=document.getElementById('content');
+  if(!s4.generated){
+    el.innerHTML=`<div class="q-card" style="border-color:#7c3aed"><div class="q-num" style="color:#7c3aed">P-Vグラフ熱サイクル</div><div class="q-text" style="line-height:2">$n$ モルの単原子分子理想気体の4状態熱サイクル。<br>A→B：定積　B→C：定圧　C→D：定積　D→A：定圧<br><span style="font-size:12px;color:#64748b">圧力・体積の倍率はランダムに設定されます（$2$〜$4$倍）</span></div></div>
+    <button class="next-btn" style="background:#7c3aed;box-shadow:0 3px 10px rgba(124,58,237,.22)" onclick="s4Gen()">🎲 問題を生成する</button>`;
+    doMath(el);return;
+  }
+  const info=s4Info();
+  let html=`<div class="q-card" style="border-color:#7c3aed"><div class="q-num" style="color:#7c3aed">P-Vグラフ熱サイクル（$P_B=${info.k}P_0$，$V_C=${info.m}V_0$）</div><div class="q-text">$n$ モル単原子分子理想気体（気体定数 $R$）。初期状態 A$(V_0,\\,P_0,\\,T_0)$。<br>A→B：定積（$V{=}V_0$）　B→C：定圧（$P{=}${info.k}P_0$）<br>C→D：定積（$V{=}${info.m}V_0$）　D→A：定圧（$P{=}P_0$）</div></div>${s4SVG()}`;
+
+  if(mode==='intro'){
+    info.qs.forEach((q,i)=>{
+      html+=`<div class="q-card"><div class="q-num">Q${i+1}</div><div class="q-text">${q.text}</div></div><div class="intro-answer"><div class="intro-answer-label">✅ 正解</div><div class="intro-answer-text">${q.correct}</div><div class="intro-expl">💡 ${q.expl}</div></div>`;
+    });
+    html+=`<button class="next-btn" style="background:#7c3aed" onclick="s4Gen()">🎲 別の問題を生成する</button>`;
+  } else {
+    for(let i=0;i<s4.answered;i++){
+      const q=info.qs[i];
+      const allC=[q.correct,...q.wrongs];
+      if(!s4.shuffles[i]) s4.shuffles[i]=shuffle([...Array(allC.length).keys()]);
+      const sh=s4.shuffles[i];const pick=s4.picks[i];const isOk=sh[pick]===0;
+      html+=`<div class="q-card"><div class="q-num">Q${i+1}</div><div class="q-text">${q.text}</div></div><div class="choices-row">${sh.map((ci,pos)=>{let cls='';if(ci===0)cls='correct';else if(pos===pick&&!isOk)cls='wrong';return`<button class="choice-btn ${cls}" style="flex:1" disabled>${allC[ci]}</button>`;}).join('')}</div><div class="feedback ${isOk?'ok':'ng'}" style="display:block">${isOk?'✅ 正解！':`❌ 不正解　正解：${q.correct}`}</div><div class="expl-box"><span class="expl-icon">💡</span><span>${q.expl}</span></div>`;
+    }
+    if(s4.answered<info.qs.length){
+      const q=info.qs[s4.answered];
+      const allC=[q.correct,...q.wrongs];
+      if(!s4.shuffles[s4.answered]) s4.shuffles[s4.answered]=shuffle([...Array(allC.length).keys()]);
+      const sh=s4.shuffles[s4.answered];
+      html+=`<div class="q-card"><div class="q-num">Q${s4.answered+1}</div><div class="q-text">${q.text}</div></div><div class="choices-row">${sh.map((ci,pos)=>`<button class="choice-btn" style="flex:1" onclick="pickS4(${pos},'${mode}')">${allC[ci]}</button>`).join('')}</div>`;
+    } else {
+      const tot=info.qs.length;
+      const correct=s4.picks.filter((p,i)=>s4.shuffles[i]&&s4.shuffles[i][p]===0).length;
+      const pct=correct/tot;
+      html+=`<div class="result-card" style="margin-top:14px"><div class="result-emoji">${scoreEmoji(pct)}</div><div class="result-score">${correct}</div><div class="result-total">/ ${tot} 問</div><div class="result-msg">${scoreMsg(pct)}</div></div><button class="next-btn" style="background:#7c3aed" onclick="s4Gen()">🎲 別の問題を生成する</button>`;
+    }
+  }
+  el.innerHTML=html;doMath(el);
+  if(s4.answered>0) setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),80);
+}
+
+function pickS4(pos,mode){s4.picks[s4.answered]=pos;s4.answered++;renderS4(mode);}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildTabs();
+  document.getElementById('modeStudy').classList.add('active');
+  render();
+});
+</script>
+</body>
+</html>
