@@ -265,10 +265,10 @@ const SECTIONS = [
         choices:['$\\dfrac{mv_x^2\\,t}{L}$','$\\dfrac{mv_x^2\\,t}{2L}$','$\\dfrac{2mv_x^2}{L}$','$\\dfrac{mv_x\\,t}{L}$'] },
       { id:16, text:'力積が $\\dfrac{mv_x^2 t}{L}$ であることから、１つの気体分子が壁に加える<strong>力</strong>は？',
         choices:['$\\dfrac{mv_x^2}{L}$','$\\dfrac{mv_x^2}{2L}$','$\\dfrac{2mv_x^2}{L}$','$\\dfrac{mv_x^2}{L^2}$'] },
-      { id:17, text:'気体分子の総数が $N$ であるとき、全分子が壁に加える力 $F$ は？',
-        choices:['$F = \\dfrac{Nmv_x^2}{L}$','$F = \\dfrac{Nmv_x^2}{2L}$','$F = \\dfrac{2Nmv_x^2}{L}$','$F = \\dfrac{mv_x^2}{NL}$'] },
-      { id:18, text:'$F = \\dfrac{Nmv_x^2}{L}$ から、断面積 $L^2$ の壁に加わる<strong>圧力</strong> $P$ は？',
-        choices:['$P = \\dfrac{Nmv_x^2}{L^3}$','$P = \\dfrac{Nmv_x^2}{L^2}$','$P = \\dfrac{Nmv_x^2}{2L^3}$','$P = \\dfrac{2Nmv_x^2}{L^3}$'] },
+      { id:17, text:'$v_x$ の二乗平均を用いて、気体分子の総数が $N$ であるとき、全分子が壁に加える力 $F$ は？',
+        choices:['$F = \\dfrac{Nm\\overline{v_x^2}}{L}$','$F = \\dfrac{Nm\\overline{v_x^2}}{2L}$','$F = \\dfrac{2Nm\\overline{v_x^2}}{L}$','$F = \\dfrac{m\\overline{v_x^2}}{NL}$'] },
+      { id:18, text:'$v_x$ の二乗平均を用いて、$F = \\dfrac{Nm\\overline{v_x^2}}{L}$ から、断面積 $L^2$ の壁に加わる<strong>圧力</strong> $P$ は？',
+        choices:['$P = \\dfrac{Nm\\overline{v_x^2}}{L^3}$','$P = \\dfrac{Nm\\overline{v_x^2}}{L^2}$','$P = \\dfrac{Nm\\overline{v_x^2}}{2L^3}$','$P = \\dfrac{2Nm\\overline{v_x^2}}{L^3}$'] },
       { id:19, text:'$\\overline{v_x^2} = \\overline{v_y^2} = \\overline{v_z^2}$，$\\overline{v^2} = 3\\,\\overline{v_x^2}$，$L^3 = V$ を用いると，圧力 $P$ の最終式は？',
         choices:['$P = \\dfrac{Nm\\,\\overline{v^2}}{3V}$','$P = \\dfrac{Nm\\,\\overline{v^2}}{2V}$','$P = \\dfrac{2Nm\\,\\overline{v^2}}{3V}$','$P = \\dfrac{Nm\\,\\overline{v^2}}{6V}$'] },
       { id:20, text:'$P = \\dfrac{Nm\\overline{v^2}}{3V}$ を $PV = \\dfrac{Nm\\overline{v^2}}{3}$ と変形し、理想気体の状態方程式 $PV = nRT$ と比較すると $\\dfrac{Nm\\overline{v^2}}{3} = nRT$。さらに変形して、気体分子１個の<strong>運動エネルギー</strong>の形 $\\dfrac{1}{2}m\\overline{v^2} = $ にすると？',
@@ -341,9 +341,9 @@ const EXPLANATIONS = {
   14: '$t$ 秒間の衝突回数 $= t \\div \\frac{2L}{v_x} = \\frac{v_x t}{2L}$。',
   15: '作用反作用より、壁への力積（正方向）$= 2mv_x \\times \\frac{v_x t}{2L} = \\frac{mv_x^2 t}{L}$。',
   16: '力 $=$ 力積 $\\div$ 時間 $= \\frac{mv_x^2 t / L}{t} = \\frac{mv_x^2}{L}$。',
-  17: '分子が $N$ 個あり、各々 $\\frac{mv_x^2}{L}$ の力を加えるので、合力 $F = N \\cdot \\frac{mv_x^2}{L} = \\frac{Nmv_x^2}{L}$。',
-  18: '圧力 $= \\frac{F}{\\text{面積}} = \\frac{Nmv_x^2/L}{L^2} = \\frac{Nmv_x^2}{L^3}$。',
-  19: '$\\overline{v_x^2} = \\frac{\\overline{v^2}}{3}$ および $L^3 = V$ を代入すると $P = \\frac{Nmv_x^2}{L^3} \\rightarrow P = \\frac{Nm\\overline{v^2}}{3V}$。',
+  17: '分子が $N$ 個あり、$v_x$ の二乗平均を用いると、合力 $F = N \\cdot \\frac{m\\overline{v_x^2}}{L} = \\frac{Nm\\overline{v_x^2}}{L}$。',
+  18: '圧力 $= \\frac{F}{\\text{面積}} = \\frac{Nm\\overline{v_x^2}/L}{L^2} = \\frac{Nm\\overline{v_x^2}}{L^3}$。',
+  19: '$\\overline{v_x^2} = \\frac{\\overline{v^2}}{3}$ および $L^3 = V$ を代入すると $P = \\frac{Nm\\overline{v_x^2}}{L^3} \\rightarrow P = \\frac{Nm\\overline{v^2}}{3V}$。',
   20: '$\\frac{Nm\\overline{v^2}}{3} = nRT$ の両辺を $2N$ で割ると $\\frac{1}{2}m\\overline{v^2} = \\frac{3n}{2N}RT = \\frac{3}{2}\\cdot\\frac{n}{N}RT$。',
   21: '$N = nN_A$ より $\\frac{n}{N} = \\frac{1}{N_A}$。ボルツマン定数 $k = \\frac{R}{N_A}$ を用いると $\\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT$。',
   22: '$\\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT$ より、分子の平均運動エネルギーは分子の種類（質量 $m$）によらず絶対温度 $T$ のみで決まり、$T$ に比例する。',
@@ -376,11 +376,37 @@ let curMode = 'study';
 const im = { idx:0, secId:null };
 
 // 自習モード状態
-const ss = { idx:0, secId:null, score:0, answered:false, shuffled:[], picked:-1 };
+const ss = {
+  secId      : null,
+  total      : 0,
+  queue      : [],
+  solved     : new Set(),
+  attempted  : new Set(),
+  answered   : false,
+  correct    : 0,
+  wrong      : 0,
+  lastCorrect: false,
+  chosen     : []
+};
 
 // 送信モード状態
-const sm = { idx:0, secId:null, num:'', name:'', started:false,
-             score:0, answered:false, shuffled:[], picked:-1, answers:{} };
+const sm = {
+  secId               : null,
+  num                 : '',
+  name                : '',
+  started             : false,
+  total               : 0,
+  queue               : [],
+  solved              : new Set(),
+  attempted           : new Set(),
+  firstAttemptCorrect : {},
+  answered            : false,
+  lastCorrect         : false,
+  lastPickedCi        : null,
+  chosen              : []
+};
+
+let orderMode = 'seq'; // 自習モードの出題順  'seq'=学習順  'rand'=ランダム
 
 // 状態変化（Section 3）状態
 const s3 = { case:null, dir:null, answered:0, picks:[], generated:false };
@@ -565,110 +591,186 @@ function renderIntroDone(sec) {
 // ============================================================
 // 自習モード
 // ============================================================
+// ============================================================
+// 自習モード（キューベース・再出題あり）
+// ============================================================
+function setOrderMode(m) {
+  orderMode = m;
+  ss.secId  = null;  // リセット→次回renderStudyで再スタート
+  ss.chosen = [];
+  render();
+}
+
+function startStudy(sec) {
+  ss.secId     = sec.id;
+  ss.total     = sec.questions.length;
+  ss.queue     = orderMode === 'rand'
+                   ? shuffle([...sec.questions])
+                   : [...sec.questions];
+  ss.solved    = new Set();
+  ss.attempted = new Set();
+  ss.answered  = false;
+  ss.correct   = 0;
+  ss.wrong     = 0;
+  ss.chosen    = [];
+  renderStudy(sec);
+}
+
 function renderStudy(sec) {
-  if (ss.secId !== sec.id) { ss.secId=sec.id; ss.idx=0; ss.score=0; }
-  if (ss.idx >= sec.questions.length) { renderStudyResult(sec); return; }
-
-  const q   = sec.questions[ss.idx];
-  const tot = sec.questions.length;
-  const pct = Math.round(ss.idx/tot*100);
-
-  if (!ss.answered) {
-    ss.shuffled = shuffle([0,1,2,3]);
-    ss.picked = -1;
+  if (ss.secId !== sec.id || (ss.queue.length === 0 && ss.solved.size === 0)) {
+    startStudy(sec); return;
   }
+  if (ss.queue.length === 0) { renderResult(sec); return; }
 
-  const choicesHtml = ss.shuffled.map((ci,pos) => {
-    let cls='';
-    if (ss.answered) {
-      if (ci===0) cls='correct';
-      else if (pos===ss.picked) cls='wrong';
-    }
-    return `<button class="choice-btn ${cls}" onclick="pickStudy(${pos})" ${ss.answered?'disabled':''}>
-      ${choiceToHtml(q.choices[ci])}</button>`;
-  }).join('');
+  const q       = ss.queue[0];
+  const isRetry = ss.attempted.has(q.id);
+  const pct     = Math.round((ss.solved.size / ss.total) * 100);
 
-  const isOk = ss.answered && ss.shuffled[ss.picked]===0;
+  if (ss.chosen.length === 0) ss.chosen = shuffle(q.choices.map((_,i)=>i));
 
   const el = document.getElementById('content');
   el.innerHTML = `
+    <div class="order-row">
+      <span class="order-label">出題順：</span>
+      <button class="order-btn ${orderMode==='seq'?'active':''}" onclick="setOrderMode('seq')">学習順</button>
+      <button class="order-btn ${orderMode==='rand'?'active':''}" onclick="setOrderMode('rand')">ランダム</button>
+    </div>
     <div class="prog-row">
       <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-      <div class="prog-text">${ss.idx+1} / ${tot}</div>
+      <div class="prog-text">${ss.solved.size} / ${ss.total} 問正解</div>
     </div>
-    <div class="score-row">正答 ${ss.score} / ${ss.idx}</div>
+    <div class="score-row" id="scoreRow">✅ ${ss.correct} &nbsp;❌ ${ss.wrong}</div>
+    ${isRetry ? '<div class="retry-badge">🔄 再チャレンジ問題</div>' : ''}
     <div class="q-card">
-      <div class="q-num">問 ${ss.idx+1}</div>
+      <div class="q-num">問 ${q.id}</div>
       <div class="q-text">${q.text}</div>
     </div>
-    <div class="choices">${choicesHtml}</div>
-    ${ss.answered ? `
-      <div class="feedback ${isOk?'ok':'ng'}">
-        ${isOk ? '✅ 正解！' : `❌ 不正解　正解：${choiceToHtml(q.choices[0])}`}
-      </div>
-      <div class="expl-box"><span class="expl-icon">💡</span><span>${EXPLANATIONS[q.id]||''}</span></div>
-      <button class="next-btn" onclick="nextStudy()">
-        ${ss.idx+1 < tot ? '次の問題 →' : '結果を見る →'}
-      </button>` : ''}`;
+    <div class="choices" id="clist">
+      ${ss.chosen.map((ci,pos)=>`
+        <button class="choice-btn" id="cb${pos}" onclick="pick(${pos})"
+                ${ss.answered?'disabled':''}>
+          ${choiceToHtml(q.choices[ci])}</button>`).join('')}
+    </div>
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="nb" onclick="nextQ()" style="display:none;">次の問題 →</button>`;
   doMath(el);
 }
 
-function pickStudy(pos) {
+function pick(pos) {
   if (ss.answered) return;
-  ss.picked = pos; ss.answered = true;
-  if (ss.shuffled[pos]===0) ss.score++;
+  ss.answered = true;
+  const q           = ss.queue[0];
+  const isCorrect   = ss.chosen[pos] === 0;
+  const firstTime   = !ss.attempted.has(q.id);
+  if (firstTime) {
+    ss.attempted.add(q.id);
+    isCorrect ? ss.correct++ : ss.wrong++;
+  }
+  if (isCorrect) ss.solved.add(q.id);
+  ss.lastCorrect = isCorrect;
+
+  ss.chosen.forEach((ci,p) => {
+    const btn = document.getElementById('cb'+p);
+    if (!btn) return;
+    btn.disabled = true;
+    if (ci===0)            btn.classList.add('correct');
+    else if (p===pos&&!isCorrect) btn.classList.add('wrong');
+  });
+  const fb   = document.getElementById('fb');
+  const expl = EXPLANATIONS[q.id] || '';
+  fb.className = 'feedback ' + (isCorrect?'ok':'ng');
+  fb.innerHTML = isCorrect
+    ? `✅ 正解！${expl?`<br><span class="fb-expl">💡 ${expl}</span>`:''}`
+    : `❌ 不正解。正解は「${choiceToHtml(q.choices[0])}」です。もう一度あとで出題されます。${expl?`<br><span class="fb-expl">💡 ${expl}</span>`:''}`;
+  doMath(fb);
+  document.getElementById('scoreRow').innerHTML = `✅ ${ss.correct} &nbsp;❌ ${ss.wrong}`;
+  const nb = document.getElementById('nb');
+  nb.textContent = (isCorrect && ss.queue.length-1===0) ? '結果を見る →' : '次の問題 →';
+  nb.style.display = 'block';
+}
+
+function nextQ() {
+  const q = ss.queue.shift();
+  if (!ss.solved.has(q.id)) ss.queue.push(q);
+  ss.answered = false; ss.chosen = [];
   renderStudy(SECTIONS.find(s=>s.id===curSec));
 }
 
-function nextStudy() {
-  ss.idx++; ss.answered=false; ss.shuffled=[]; ss.picked=-1;
-  renderStudy(SECTIONS.find(s=>s.id===curSec));
-}
-
-function renderStudyResult(sec) {
-  const tot = sec.questions.length;
-  const p = ss.score/tot;
-  const el = document.getElementById('content');
-  el.innerHTML = `
+function renderResult(sec) {
+  const pct   = Math.round((ss.correct/ss.total)*100);
+  const emoji = pct>=90?'🎉':pct>=70?'👍':pct>=50?'🤔':'😢';
+  document.getElementById('content').innerHTML = `
     <div class="result-card">
-      <div class="result-emoji">${scoreEmoji(p)}</div>
-      <div class="result-score">${ss.score}</div>
-      <div class="result-total">/ ${tot} 問</div>
-      <div class="result-pct">${Math.round(p*100)}%</div>
-      <div class="result-msg">${scoreMsg(p)}</div>
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-score">${ss.correct}</div>
+      <div class="result-total">/ ${ss.total} 問正解（1回目の解答時点）</div>
+      <div class="result-pct">${pct}%</div>
       <div class="result-actions">
-        <button class="next-btn" onclick="ss.idx=0;ss.score=0;ss.answered=false;renderStudy(SECTIONS.find(s=>s.id===curSec))">🔄 もう一度</button>
+        <button class="next-btn" onclick="startStudy(SECTIONS.find(s=>s.id===${curSec}))">🔄 もう一度やり直す</button>
         <button class="next-btn green" onclick="setMode('submit')">📤 送信モードへ</button>
       </div>
     </div>`;
 }
 
+
 // ============================================================
-// 送信モード
+// 送信モード（キューベース・再出題あり）
 // ============================================================
 function renderSubmit(sec) {
-  if (sm.secId !== sec.id) { sm.secId=sec.id; sm.started=false; sm.answers={}; sm.score=0; }
+  if (sm.secId !== sec.id || !sm.started) { renderSubmitIntro(sec); return; }
+  if (sm.queue.length === 0)               { renderSubmitFinal(sec); return; }
+  renderSubmitQuestion(sec);
+}
 
-  if (!sm.started) { renderSubmitStart(sec); return; }
-  if (sm.idx >= sec.questions.length) { renderSubmitFinal(sec); return; }
+function renderSubmitIntro(sec) {
+  document.getElementById('content').innerHTML = `
+    <div class="name-card">
+      <label class="name-label" for="snum">組番号を入力してください</label>
+      <input type="text" class="name-input" id="snum"
+             placeholder="例：A01"
+             value="${sm.secId===sec.id ? sm.num : ''}">
+    </div>
+    <div class="name-card">
+      <label class="name-label" for="sname">氏名を入力してください</label>
+      <input type="text" class="name-input" id="sname"
+             placeholder="例：山田 太郎"
+             value="${sm.secId===sec.id ? sm.name : ''}">
+    </div>
+    <button class="next-btn" onclick="startSubmitQuiz(${sec.id})">
+      ✏️ 回答を開始する（全 ${sec.questions.length} 問）
+    </button>`;
+}
 
-  const q   = sec.questions[sm.idx];
-  const tot = sec.questions.length;
-  const pct = Math.round(sm.idx/tot*100);
+function startSubmitQuiz(secId) {
+  const num  = document.getElementById('snum').value.trim();
+  const name = document.getElementById('sname').value.trim();
+  if (!num)  { alert('組番号を入力してください'); return; }
+  if (!name) { alert('氏名を入力してください');   return; }
+  const sec = SECTIONS.find(s=>s.id===secId);
+  sm.secId              = secId;
+  sm.num                = num;
+  sm.name               = name;
+  sm.started            = true;
+  sm.total              = sec.questions.length;
+  sm.queue              = [...sec.questions];
+  sm.solved             = new Set();
+  sm.attempted          = new Set();
+  sm.firstAttemptCorrect= {};
+  sm.answered           = false;
+  sm.chosen             = [];
+  sm.lastPickedCi       = null;
+  renderSubmit(sec);
+}
 
-  if (!sm.answered) { sm.shuffled=shuffle([0,1,2,3]); sm.picked=-1; }
+function renderSubmitQuestion(sec) {
+  const q       = sm.queue[0];
+  const isRetry = sm.attempted.has(q.id);
+  const pct     = Math.round((sm.solved.size / sm.total) * 100);
 
-  const choicesHtml = sm.shuffled.map((ci,pos) => {
-    let cls='';
-    if (sm.answered) {
-      if (ci===0) cls='correct';
-      else if (pos===sm.picked) cls='wrong';
-    }
-    return `<button class="choice-btn ${cls}" onclick="pickSubmit(${pos})" ${sm.answered?'disabled':''}>
-      ${choiceToHtml(q.choices[ci])}</button>`;
-  }).join('');
-
-  const isOk = sm.answered && sm.shuffled[sm.picked]===0;
+  if (sm.chosen.length === 0) sm.chosen = shuffle(q.choices.map((_,i)=>i));
+  const selCi    = sm.lastPickedCi;
+  const willEnd  = sm.answered && sm.lastCorrect && sm.queue.length-1===0;
+  const expl     = EXPLANATIONS[q.id] || '';
 
   const el = document.getElementById('content');
   el.innerHTML = `
@@ -678,74 +780,72 @@ function renderSubmit(sec) {
     </div>
     <div class="prog-row">
       <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-      <div class="prog-text">${sm.idx+1} / ${tot}</div>
+      <div class="prog-text">${sm.solved.size} / ${sm.total} 問正解</div>
     </div>
+    ${isRetry ? '<div class="retry-badge">🔄 再チャレンジ問題</div>' : ''}
     <div class="q-card">
-      <div class="q-num">問 ${sm.idx+1}</div>
+      <div class="q-num">問 ${q.id}</div>
       <div class="q-text">${q.text}</div>
     </div>
-    <div class="choices">${choicesHtml}</div>
+    <div class="choices">
+      ${sm.chosen.map((ci,pos)=>{
+        let cls='';
+        if (sm.answered) {
+          if (ci===0) cls='correct';
+          else if (ci===selCi&&ci!==0) cls='wrong';
+        }
+        return `<button class="choice-btn ${cls}" onclick="pickSM(${pos})"
+                        ${sm.answered?'disabled':''}>
+                  ${choiceToHtml(q.choices[ci])}</button>`;
+      }).join('')}
+    </div>
     ${sm.answered ? `
-      <div class="feedback ${isOk?'ok':'ng'}">
-        ${isOk ? '✅ 正解！' : `❌ 不正解　正解：${choiceToHtml(q.choices[0])}`}
+      <div class="sm-explanation">
+        <span class="sm-expl-icon">💡</span><span>${expl}</span>
       </div>
-      <div class="expl-box"><span class="expl-icon">💡</span><span>${EXPLANATIONS[q.id]||''}</span></div>
-      <button class="next-btn" onclick="nextSubmit()">
-        ${sm.idx+1 < tot ? '次の問題 →' : '✅ 送信画面へ →'}
+      <button class="next-btn" onclick="nextSubmitQ()">
+        ${willEnd ? '✅ 送信画面へ →' : '次の問題 →'}
       </button>` : ''}`;
   doMath(el);
 }
 
-function renderSubmitStart(sec) {
-  document.getElementById('content').innerHTML = `
-    <div class="name-card">
-      <label class="name-label" for="smNum">組番号を入力してください</label>
-      <input class="name-input" id="smNum" type="text"
-             placeholder="例：A01" value="${sm.num}"
-             style="text-transform:uppercase">
-    </div>
-    <div class="name-card">
-      <label class="name-label" for="smName">氏名を入力してください</label>
-      <input class="name-input" id="smName" type="text"
-             placeholder="例：山田 太郎" value="${sm.name}">
-    </div>
-    <button class="next-btn" onclick="startSubmit(${sec.id})">
-      ✏️ 回答を開始する（全 ${sec.questions.length} 問）
-    </button>`;
-}
-
-function startSubmit(secId) {
-  const num  = document.getElementById('smNum').value.trim();
-  const name = document.getElementById('smName').value.trim();
-  if (!num)  { alert('組番号を入力してください'); return; }
-  if (!name) { alert('氏名を入力してください'); return; }
-  sm.num=num; sm.name=name; sm.started=true; sm.idx=0; sm.score=0;
-  sm.answered=false; sm.shuffled=[]; sm.picked=-1; sm.answers={};
-  renderSubmit(SECTIONS.find(s=>s.id===curSec));
-}
-
-function pickSubmit(pos) {
+function pickSM(pos) {
   if (sm.answered) return;
-  sm.picked=pos; sm.answered=true;
-  const q = SECTIONS.find(s=>s.id===curSec).questions[sm.idx];
-  sm.answers[q.id] = sm.shuffled[pos];
-  if (sm.shuffled[pos]===0) sm.score++;
-  renderSubmit(SECTIONS.find(s=>s.id===curSec));
+  sm.answered = true;
+  const q          = sm.queue[0];
+  const isCorrect  = sm.chosen[pos] === 0;
+  const firstTime  = !sm.attempted.has(q.id);
+  if (firstTime) {
+    sm.attempted.add(q.id);
+    sm.firstAttemptCorrect[q.id] = isCorrect;
+  }
+  if (isCorrect) sm.solved.add(q.id);
+  sm.lastCorrect   = isCorrect;
+  sm.lastPickedCi  = sm.chosen[pos];
+  renderSubmitQuestion(SECTIONS.find(s=>s.id===sm.secId));
 }
 
-function nextSubmit() {
-  sm.idx++; sm.answered=false; sm.shuffled=[]; sm.picked=-1;
-  renderSubmit(SECTIONS.find(s=>s.id===curSec));
+function nextSubmitQ() {
+  const q = sm.queue.shift();
+  if (!sm.solved.has(q.id)) sm.queue.push(q);
+  sm.answered    = false;
+  sm.chosen      = [];
+  sm.lastPickedCi= null;
+  renderSubmit(SECTIONS.find(s=>s.id===sm.secId));
 }
 
 function renderSubmitFinal(sec) {
+  const correct = sec.questions.filter(q=>sm.firstAttemptCorrect[q.id]).length;
+  const total   = sec.questions.length;
   document.getElementById('content').innerHTML = `
     <div class="done-card">
       <div class="done-icon">📝</div>
-      <div class="done-title">全 ${sec.questions.length} 問の回答が完了しました</div>
-      <div style="font-size:15px;color:#2563eb;font-weight:600;margin-bottom:6px;">${sm.num}　${sm.name} さん</div>
+      <div class="done-title">全 ${total} 問の回答が完了しました</div>
+      <div style="font-size:15px;color:#2563eb;font-weight:600;margin-bottom:4px;">
+        ${sm.num}　${sm.name} さん
+      </div>
       <div style="font-size:17px;font-weight:700;margin-bottom:20px;">
-        得点：<span style="color:#2563eb;font-size:26px;">${sm.score}</span> / ${sec.questions.length}
+        得点（1回目正解）：<span style="color:#2563eb;font-size:26px;">${correct}</span> / ${total}
       </div>
       <button class="submit-btn" id="sbtn" onclick="doSubmit(${sec.id})">📤 記録を送信する</button>
       <div id="sresult"></div>
@@ -755,28 +855,32 @@ function renderSubmitFinal(sec) {
 let _gasParams=null, _gasMeta=null;
 
 function doSubmit(secId) {
-  const sec = SECTIONS.find(s=>s.id===secId);
-  _gasMeta = { num:sm.num, name:sm.name, score:sm.score, total:sec.questions.length };
+  const sec     = SECTIONS.find(s=>s.id===secId);
+  const correct = sec.questions.filter(q=>sm.firstAttemptCorrect[q.id]).length;
+  const total   = sec.questions.length;
+  _gasMeta = { num:sm.num, name:sm.name, correct, total };
 
   if (!SUBMIT_URL) {
     document.getElementById('sresult').innerHTML = `
-      <div class="sub-result warn">
-        ⚠️ 送信先URLが未設定です。<br>
-        <strong>${sm.num}　${sm.name}</strong> さんの得点：<strong>${sm.score} / ${sec.questions.length}</strong>
+      <div class="sub-result warn">⚠️ 送信先URLが未設定です。<br>
+        <strong>${sm.num}　${sm.name}</strong> さんの得点：<strong>${correct} / ${total}</strong>（1回目正解）
       </div>`;
     return;
   }
 
   _gasParams = new URLSearchParams({
-    num:sm.num, name:sm.name, section:sec.subtitle,
-    score:String(sm.score), total:String(sec.questions.length),
-    timestamp:new Date().toLocaleString('ja-JP')
+    num      : sm.num,
+    name     : sm.name,
+    section  : sec.subtitle,
+    score    : String(correct),
+    total    : String(total),
+    timestamp: new Date().toLocaleString('ja-JP')
   });
-  sec.questions.forEach(q => {
-    _gasParams.append('q'+q.id, sm.answers[q.id]===0 ? '○' : '×');
+  sec.questions.forEach(q=>{
+    _gasParams.append('q'+q.id, sm.firstAttemptCorrect[q.id] ? '○' : '×');
   });
 
-  const btn=document.getElementById('sbtn');
+  const btn = document.getElementById('sbtn');
   btn.disabled=true; btn.textContent='📤 送信中…';
   trySend(btn,1);
 }
@@ -785,28 +889,30 @@ async function trySend(btn,attempt) {
   const MAX=3;
   try {
     if(btn) btn.textContent = attempt===1 ? '📤 送信中…' : `🔄 再送信中…(${attempt}/${MAX})`;
-    const res = await fetch(`${SUBMIT_URL}?${_gasParams}`, {method:'GET',mode:'no-cors'});
-    // no-cors では response が opaque のため、リクエストが届いていれば成功とみなす
-    const {num,name,score,total}=_gasMeta;
+    await fetch(`${SUBMIT_URL}?${_gasParams}`,{method:'GET',mode:'no-cors'});
+    const {num,name,correct,total}=_gasMeta;
     document.getElementById('sresult').innerHTML = `
       <div class="sub-result ok">✅ 送信完了！お疲れ様でした。<br>
-        <strong>${num}　${name}</strong> さんの得点：<strong>${score} / ${total}</strong>
+        <strong>${num}　${name}</strong> さんの得点（1回目正解）：<strong>${correct} / ${total}</strong>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
         <button class="next-btn" onclick="setMode('study')">📖 自習モードで学習する</button>
+        <button class="next-btn" style="background:#059669;"
+                onclick="sm.started=false;setMode('submit')">📤 もう一度送信モードで解く</button>
       </div>`;
   } catch(e) {
-    if(attempt<MAX) { await new Promise(r=>setTimeout(r,2000)); await trySend(btn,attempt+1); }
+    if(attempt<MAX){await new Promise(r=>setTimeout(r,2000));await trySend(btn,attempt+1);}
     else {
-      const {num,name,score,total}=_gasMeta;
+      const {num,name,correct,total}=_gasMeta;
       document.getElementById('sresult').innerHTML = `
-        <div class="sub-result warn">❌ 送信に失敗しました。<br>
-          <strong>${num}　${name}</strong>　得点：<strong>${score} / ${total}</strong>
+        <div class="sub-result warn">❌ 送信に失敗しました。ネットワークを確認してください。<br>
+          <strong>${num}　${name}</strong> さんの得点：<strong>${correct} / ${total}</strong>
         </div>`;
       if(btn){btn.disabled=false;btn.textContent='📤 もう一度送信する';}
     }
   }
 }
+
 
 // ============================================================
 // 定積変化（Section 3）
